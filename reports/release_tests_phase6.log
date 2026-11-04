@@ -1,0 +1,127 @@
+test_batch_cancellation_answer_keeps_export_and_partial_result (test_action_answers.ActionAnswerTests.test_batch_cancellation_answer_keeps_export_and_partial_result) ... ok
+test_cancel_outcome_does_not_select_another_workflows_prerequisite (test_action_answers.ActionAnswerTests.test_cancel_outcome_does_not_select_another_workflows_prerequisite) ... ok
+test_capability_question_is_not_misread_as_an_actual_failure (test_action_answers.ActionAnswerTests.test_capability_question_is_not_misread_as_an_actual_failure) ... ok
+test_edit_question_requires_a_predicate_about_requested_field (test_action_answers.ActionAnswerTests.test_edit_question_requires_a_predicate_about_requested_field) ... ok
+test_empty_knowledge_has_no_built_in_recovery_answer (test_action_answers.ActionAnswerTests.test_empty_knowledge_has_no_built_in_recovery_answer) ... ok
+test_import_failure_cannot_supply_chat_save_recovery (test_action_answers.ActionAnswerTests.test_import_failure_cannot_supply_chat_save_recovery) ... ok
+test_known_save_failure_selects_recovery_and_warning (test_action_answers.ActionAnswerTests.test_known_save_failure_selects_recovery_and_warning) ... ok
+test_local_delete_evidence_cannot_claim_cloud_recovery (test_action_answers.ActionAnswerTests.test_local_delete_evidence_cannot_claim_cloud_recovery) ... ok
+test_new_source_instructions_are_used_instead_of_fixed_reply (test_action_answers.ActionAnswerTests.test_new_source_instructions_are_used_instead_of_fixed_reply) ... ok
+test_other_target_in_same_paragraph_does_not_leak (test_action_answers.ActionAnswerTests.test_other_target_in_same_paragraph_does_not_leak) ... ok
+test_quote_preserves_semicolon_condition_and_inclusive_offsets (test_action_answers.ActionAnswerTests.test_quote_preserves_semicolon_condition_and_inclusive_offsets) ... ok
+test_save_failure_cannot_supply_import_or_review_failure (test_action_answers.ActionAnswerTests.test_save_failure_cannot_supply_import_or_review_failure) ... ok
+test_unspecified_or_multiple_save_targets_need_clarification (test_action_answers.ActionAnswerTests.test_unspecified_or_multiple_save_targets_need_clarification) ... ok
+test_bad_id_and_modified_input_are_rejected (test_backup_jobs.DurableBatchTests.test_bad_id_and_modified_input_are_rejected) ... ok
+test_cancel_then_resume_skips_completed_rows_and_keeps_duplicate_ids (test_backup_jobs.DurableBatchTests.test_cancel_then_resume_skips_completed_rows_and_keeps_duplicate_ids) ... ok
+test_competing_worker_rejected_and_abandoned_running_job_is_visible (test_backup_jobs.DurableBatchTests.test_competing_worker_rejected_and_abandoned_running_job_is_visible) ... ok
+test_configuration_drift_during_inference_stops_without_persisting_mixed_result (test_backup_jobs.DurableBatchTests.test_configuration_drift_during_inference_stops_without_persisting_mixed_result) ... ok
+test_generator_can_move_between_worker_threads_and_releases_job_lock (test_backup_jobs.DurableBatchTests.test_generator_can_move_between_worker_threads_and_releases_job_lock) ... ok
+test_legacy_partial_job_is_downloadable_but_not_resumable (test_backup_jobs.DurableBatchTests.test_legacy_partial_job_is_downloadable_but_not_resumable) ... ok
+test_model_change_refuses_resume_and_original_results_are_retained (test_backup_jobs.DurableBatchTests.test_model_change_refuses_resume_and_original_results_are_retained) ... ok
+test_retry_failed_creates_new_job_with_lineage_and_preserves_parent (test_backup_jobs.DurableBatchTests.test_retry_failed_creates_new_job_with_lineage_and_preserves_parent) ... ok
+test_corrupt_current_database_is_preserved_raw_and_valid_backup_can_restore (test_backup_jobs.UserDataTests.test_corrupt_current_database_is_preserved_raw_and_valid_backup_can_restore) ... ok
+test_corrupt_database_with_matching_manifest_is_still_rejected (test_backup_jobs.UserDataTests.test_corrupt_database_with_matching_manifest_is_still_rejected) ... ok
+test_full_round_trip_keeps_history_sources_review_and_documents (test_backup_jobs.UserDataTests.test_full_round_trip_keeps_history_sources_review_and_documents) ... ok
+test_interrupted_restore_is_recovered_on_next_data_access (test_backup_jobs.UserDataTests.test_interrupted_restore_is_recovered_on_next_data_access) ... ok
+test_mid_swap_failure_rolls_back_all_targets_and_keeps_safety_backup (test_backup_jobs.UserDataTests.test_mid_swap_failure_rolls_back_all_targets_and_keeps_safety_backup) ... ok
+test_modified_file_hash_and_changed_preview_are_rejected_without_mutation (test_backup_jobs.UserDataTests.test_modified_file_hash_and_changed_preview_are_rejected_without_mutation) ... ok
+test_path_traversal_and_duplicate_members_are_rejected (test_backup_jobs.UserDataTests.test_path_traversal_and_duplicate_members_are_rejected) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1625: UserWarning: Duplicate name: 'manifest.json'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+test_restore_blocks_active_task_and_restored_snapshot_can_resume (test_backup_jobs.UserDataTests.test_restore_blocks_active_task_and_restored_snapshot_can_resume) ... ok
+test_restore_requires_confirmation_and_saved_queue_check (test_backup_jobs.UserDataTests.test_restore_requires_confirmation_and_saved_queue_check) ... ok
+test_staging_copy_failure_leaves_current_data_and_no_partial_staging (test_backup_jobs.UserDataTests.test_staging_copy_failure_leaves_current_data_and_no_partial_staging) ... ok
+test_batch_duplicate_ids_formula_escape_and_error_rows_preserved (test_batch_review_final.BatchReviewFinalTests.test_batch_duplicate_ids_formula_escape_and_error_rows_preserved) ... ok
+test_cancellation_retains_completed_prefix (test_batch_review_final.BatchReviewFinalTests.test_cancellation_retains_completed_prefix) ... ok
+test_final_freeze_overlap_unlabelled_and_hash_guards (test_batch_review_final.BatchReviewFinalTests.test_final_freeze_overlap_unlabelled_and_hash_guards) ... ok
+test_review_proposal_preserves_original_and_rejects_invalid_spans (test_batch_review_final.BatchReviewFinalTests.test_review_proposal_preserves_original_and_rejects_invalid_spans) ... ok
+test_existing_v1_database_migrates_without_losing_turn (test_chat_recovery.RecoveryTests.test_existing_v1_database_migrates_without_losing_turn) ... ok
+test_parallel_idempotent_save_and_feedback_pagination (test_chat_recovery.RecoveryTests.test_parallel_idempotent_save_and_feedback_pagination) ... ok
+test_read_and_write_failure_preserves_answer_then_retries_once (test_chat_recovery.RecoveryTests.test_read_and_write_failure_preserves_answer_then_retries_once) ... ok
+test_reference_resolution_uses_user_topic_and_clarifies_ambiguity (test_chat_recovery.RecoveryTests.test_reference_resolution_uses_user_topic_and_clarifies_ambiguity) ... ok
+test_bad_offset_rejected (test_core.CoreTests.test_bad_offset_rejected) ... ok
+test_department_routing_uses_exact_spans (test_core.CoreTests.test_department_routing_uses_exact_spans) ... ok
+test_entity_crossing_window_rejected (test_core.CoreTests.test_entity_crossing_window_rejected) ... ok
+test_exact_match_counts_type_and_boundaries (test_core.CoreTests.test_exact_match_counts_type_and_boundaries) ... ok
+test_experimental_department_fusion_preserves_other_neural_entities (test_core.CoreTests.test_experimental_department_fusion_preserves_other_neural_entities) ... ok
+test_overlap_preserved_and_aligned (test_core.CoreTests.test_overlap_preserved_and_aligned) ... ok
+test_deleted_browser_id_starts_fresh_and_invalid_id_is_rejected (test_history.HistoryTests.test_deleted_browser_id_starts_fresh_and_invalid_id_is_rejected) ... ok
+test_literal_search_delete_and_other_session_survives (test_history.HistoryTests.test_literal_search_delete_and_other_session_survives) ... ok
+test_refusal_is_saved_without_made_up_sources (test_history.HistoryTests.test_refusal_is_saved_without_made_up_sources) ... ok
+test_round_trip_two_turns_with_sources_and_metadata (test_history.HistoryTests.test_round_trip_two_turns_with_sources_and_metadata) ... ok
+test_failed_publish_rolls_back_documents_and_index (test_knowledge_style.KnowledgeStyleTests.test_failed_publish_rolls_back_documents_and_index) ... ok
+test_import_duplicate_remove_empty_and_restore (test_knowledge_style.KnowledgeStyleTests.test_import_duplicate_remove_empty_and_restore) ... ok
+test_metric_template_is_exactly_reproducible_and_tamper_detected (test_knowledge_style.KnowledgeStyleTests.test_metric_template_is_exactly_reproducible_and_tamper_detected) ... ok
+test_uploaded_dataset_counts_are_not_hardcoded (test_knowledge_style.KnowledgeStyleTests.test_uploaded_dataset_counts_are_not_hardcoded) ... ok
+test_extra_prediction_counts_as_false_positive (test_paired_bootstrap.PairedBootstrapTests.test_extra_prediction_counts_as_false_positive) ... ok
+test_nested_gold_entities_remain_independent (test_paired_bootstrap.PairedBootstrapTests.test_nested_gold_entities_remain_independent) ... ok
+test_bundled_list_and_numeric_answers_have_exact_source_span (test_rag.RAGTests.test_bundled_list_and_numeric_answers_have_exact_source_span) ... ok
+test_document_change_requires_reindex (test_rag.RAGTests.test_document_change_requires_reindex) ... ok
+test_evaluator_verifies_exact_quote_not_only_citation_marker (test_rag.RAGTests.test_evaluator_verifies_exact_quote_not_only_citation_marker) ... ok
+test_grounded_answer_and_source (test_rag.RAGTests.test_grounded_answer_and_source) ... ok
+test_manifest_cannot_read_outside_knowledge_dir (test_rag.RAGTests.test_manifest_cannot_read_outside_knowledge_dir) ... ok
+test_refuses_without_evidence_and_personal_advice (test_rag.RAGTests.test_refuses_without_evidence_and_personal_advice) ... ok
+test_unavailable_local_generator_falls_back_to_evidence (test_rag.RAGTests.test_unavailable_local_generator_falls_back_to_evidence) ... ok
+test_accuracy_cannot_be_substituted_with_precision (test_rag_metrics_context.MetricContextTests.test_accuracy_cannot_be_substituted_with_precision) ... ok
+test_followup_retrieves_current_documents_and_ambiguous_topic_clarifies (test_rag_metrics_context.MetricContextTests.test_followup_retrieves_current_documents_and_ambiguous_topic_clarifies) ... ok
+test_retired_v1_paraphrases (test_rag_metrics_context.MetricContextTests.test_retired_v1_paraphrases) ... ok
+test_retired_v2_metric_definitions_and_dataset (test_rag_metrics_context.MetricContextTests.test_retired_v2_metric_definitions_and_dataset) ... ok
+test_retired_v2_scope_and_unknown_parameter_refuse (test_rag_metrics_context.MetricContextTests.test_retired_v2_scope_and_unknown_parameter_refuse) ... ok
+test_html_escape_and_crlf_single_linebreak (test_review_editor.ReviewDisplayTests.test_html_escape_and_crlf_single_linebreak) ... /workspace/scratch/79729b6a1bdd/phase6_work/medical-entity-extraction/app/demo.py:264: DeprecationWarning: The 'theme' parameter in the Blocks constructor will be removed in Gradio 6.0. You will need to pass 'theme' to Blocks.launch() instead.
+  with gr.Blocks(**BLOCK_OPTIONS) as demo:
+/workspace/scratch/79729b6a1bdd/phase6_work/medical-entity-extraction/app/demo.py:264: DeprecationWarning: The 'css' parameter in the Blocks constructor will be removed in Gradio 6.0. You will need to pass 'css' to Blocks.launch() instead.
+  with gr.Blocks(**BLOCK_OPTIONS) as demo:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:730: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/79729b6a1bdd/phase6_env/lib/python3.12/site-packages/gradio/component_meta.py:189: DeprecationWarning: The default value of 'padding' in gr.HTML will be changed from True to False in Gradio 6.0. You will need to explicitly set padding=True if you want to keep the padding.
+  return fn(self, **kwargs)
+/workspace/scratch/79729b6a1bdd/phase6_env/lib/python3.12/site-packages/gradio/helpers.py:445: DeprecationWarning: The 'show_api' parameter in event listeners will be removed in Gradio 6.0. You will need to use the 'api_visibility' parameter instead. To replicate show_api=False, in Gradio 6.0, use api_visibility='undocumented'.
+  self.load_input_event = self.dataset.click(
+/workspace/scratch/79729b6a1bdd/phase6_env/lib/python3.12/site-packages/gradio/helpers.py:85: DeprecationWarning: The 'show_api' parameter in event listeners will be removed in Gradio 6.0. You will need to use the 'api_visibility' parameter instead. To replicate show_api=False, in Gradio 6.0, use api_visibility='undocumented'.
+  examples_obj.create()
+/workspace/scratch/79729b6a1bdd/phase6_work/medical-entity-extraction/app/demo.py:296: DeprecationWarning: The default value of 'allow_tags' in gr.Chatbot will be changed from False to True in Gradio 6.0. You will need to explicitly set allow_tags=False if you want to disable tags in your chatbot.
+  chat = gr.Chatbot(**chatbot_kwargs)
+/workspace/scratch/79729b6a1bdd/phase6_work/medical-entity-extraction/app/demo.py:343: DeprecationWarning: The default value of 'allow_tags' in gr.Chatbot will be changed from False to True in Gradio 6.0. You will need to explicitly set allow_tags=False if you want to disable tags in your chatbot.
+  history_chat = gr.Chatbot(**history_chat_kwargs)
+/workspace/scratch/79729b6a1bdd/phase6_env/lib/python3.12/site-packages/gradio/component_meta.py:189: DeprecationWarning: Passing a tuple to 'row_count' will be removed in Gradio 6.0. You will need to use 'row_count' for the initial row count and 'row_limits' for min/max constraints instead. For example, row_count=(5, 'fixed') should become row_count=5, row_limits=(5, 5).
+  return fn(self, **kwargs)
+/workspace/scratch/79729b6a1bdd/phase6_env/lib/python3.12/site-packages/gradio/component_meta.py:189: DeprecationWarning: Passing a tuple to 'row_count' will be removed in Gradio 6.0. You will need to use 'row_count' for the initial row count and 'row_limits' for min/max constraints instead. For example, row_count=(5, 'fixed') should become row_count=5, row_limits=(5, 5).
+  return fn(self, **kwargs)
+/workspace/scratch/79729b6a1bdd/phase6_work/medical-entity-extraction/app/tool_pages.py:175: DeprecationWarning: The 'show_api' parameter in event listeners will be removed in Gradio 6.0. You will need to use the 'api_visibility' parameter instead. To replicate show_api=False, in Gradio 6.0, use api_visibility='undocumented'.
+  stop.click(lambda:'已请求取消。当前一条处理结束后停止，已完成部分可在历史任务中下载或续跑。',outputs=batch_notice,cancels=[event,resume_event,retry_event],queue=False)
+/workspace/scratch/79729b6a1bdd/phase6_env/lib/python3.12/site-packages/gradio/component_meta.py:189: DeprecationWarning: The default value of 'padding' in gr.HTML will be changed from True to False in Gradio 6.0. You will need to explicitly set padding=True if you want to keep the padding.
+  return fn(self, **kwargs)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:730: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_inclusive_endpoint_and_overlapping_highlight (test_review_editor.ReviewDisplayTests.test_inclusive_endpoint_and_overlapping_highlight) ... ok
+test_crlf_and_cr_map_to_original_codepoints (test_review_editor.ReviewEditorTests.test_crlf_and_cr_map_to_original_codepoints) ... ok
+test_deleted_task_rejected (test_review_editor.ReviewEditorTests.test_deleted_task_rejected) ... ok
+test_dirty_note_or_entities_block_navigation_until_explicit_discard (test_review_editor.ReviewEditorTests.test_dirty_note_or_entities_block_navigation_until_explicit_discard) ... ok
+test_draft_and_reviewed_save_keep_originals_and_clear_undo (test_review_editor.ReviewEditorTests.test_draft_and_reviewed_save_keep_originals_and_clear_undo) ... ok
+test_empty_whitespace_invalid_selection_rejected (test_review_editor.ReviewEditorTests.test_empty_whitespace_invalid_selection_rejected) ... ok
+test_json_import_and_original_source_seed (test_review_editor.ReviewEditorTests.test_json_import_and_original_source_seed) ... ok
+test_nested_entities_allowed_duplicate_rejected_without_mutation (test_review_editor.ReviewEditorTests.test_nested_entities_allowed_duplicate_rejected_without_mutation) ... ok
+test_new_proposal_starts_from_prediction_and_duplicate_retains_saved_draft (test_review_editor.ReviewEditorTests.test_new_proposal_starts_from_prediction_and_duplicate_retains_saved_draft) ... ok
+test_numeric_boundaries_and_types_validated (test_review_editor.ReviewEditorTests.test_numeric_boundaries_and_types_validated) ... ok
+test_repeated_text_selection_uses_positions (test_review_editor.ReviewEditorTests.test_repeated_text_selection_uses_positions) ... ok
+test_stale_window_save_preserves_local_draft_and_latest_database (test_review_editor.ReviewEditorTests.test_stale_window_save_preserves_local_draft_and_latest_database) ... ok
+test_summary_counts_records_once_export_remains_non_independent (test_review_editor.ReviewEditorTests.test_summary_counts_records_once_export_remains_non_independent) ... ok
+test_undo_limit_is_twenty (test_review_editor.ReviewEditorTests.test_undo_limit_is_twenty) ... ok
+test_undo_redo_and_branch (test_review_editor.ReviewEditorTests.test_undo_redo_and_branch) ... ok
+test_update_delete_and_stale_selection (test_review_editor.ReviewEditorTests.test_update_delete_and_stale_selection) ... ok
+test_utf16_offsets_reject_split_surrogate (test_review_editor.ReviewEditorTests.test_utf16_offsets_reject_split_surrogate) ... ok
+test_next_lookup_failure_retains_successfully_committed_revision (test_review_editor.ReviewSafetyTests.test_next_lookup_failure_retains_successfully_committed_revision) ... ok
+test_restore_blocks_dirty_review_before_backup_manager (test_review_editor.ReviewSafetyTests.test_restore_blocks_dirty_review_before_backup_manager) ... ok
+test_duplicate_text_rows_are_preserved_and_nested_spans_are_allowed (test_submission.SubmissionTests.test_duplicate_text_rows_are_preserved_and_nested_spans_are_allowed) ... ok
+test_rejects_labeled_input_and_boolean_offset (test_submission.SubmissionTests.test_rejects_labeled_input_and_boolean_offset) ... ok
+test_rejects_wrong_order_or_invalid_offsets (test_submission.SubmissionTests.test_rejects_wrong_order_or_invalid_offsets) ... ok
+test_calibration_does_not_select_using_evaluation_rows (test_thresholds.ThresholdTests.test_calibration_does_not_select_using_evaluation_rows) ... ok
+test_class_thresholds_preserve_exact_span_positions (test_thresholds.ThresholdTests.test_class_thresholds_preserve_exact_span_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 92 tests in 2.891s
+
+OK

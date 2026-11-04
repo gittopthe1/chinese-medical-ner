@@ -1,0 +1,10 @@
+{
+  "sha256": "6fc893015ec3419cc371de816e4d4ed8ba76c82fa12e8c758abd203694d3a7e7",
+  "scope": "reconstructed known questions from prior session; regression replay, not a newly frozen holdout",
+  "historical_reported_result": {
+    "baseline": 12,
+    "updated": 15,
+    "total": 16
+  },
+  "original_freeze_artifacts_available": false
+}

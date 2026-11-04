@@ -1,0 +1,5 @@
+{"format":"cmeee-review-v1","eligible_for_independent_test":false,"records":[
+{"text":"腹痛","prediction":[],"reference":[{"text":"腹痛","type":"sym","start":0,"end":1}],"source":{"kind":"synthetic_demo"}},
+{"text":"内科","prediction":[{"text":"内科","type":"sym","start":0,"end":1}],"reference":[{"text":"内科","type":"dep","start":0,"end":1}],"source":{"kind":"synthetic_demo"}},
+{"text":"血常规检查","prediction":[{"text":"血常规检查","type":"ite","start":0,"end":4}],"reference":[{"text":"血常规","type":"ite","start":0,"end":2}],"source":{"kind":"synthetic_demo"}}
+]}

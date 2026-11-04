@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-04T14:51:19.599477+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "python": "3.12.14",
+  "browser": "Chromium 134.0.6998.35",
+  "viewport": [
+    1440,
+    1100
+  ],
+  "native_mouse_text_selection": true,
+  "keyboard_selection_tested": false,
+  "windows_tested": false,
+  "mobile_tested": false,
+  "import_demo_records": true,
+  "repeated_utf16_crlf_selection": true,
+  "overlapping_entities": true,
+  "row_selection": true,
+  "fast_number_commit": true,
+  "boundary_nudge": true,
+  "undo_redo": true,
+  "pending_draft_saved": true,
+  "dirty_navigation_blocked": true,
+  "save_loaded_task_with_different_picker": true,
+  "save_next_pending": true,
+  "originals_preserved": true,
+  "javascript_errors": [],
+  "fixtures": "Synthetic records only; no real human review counted."
+}

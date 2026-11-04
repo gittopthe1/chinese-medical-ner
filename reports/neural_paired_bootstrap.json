@@ -1,0 +1,400 @@
+{
+  "method": "paired document bootstrap on saved full-dev predictions; no retraining",
+  "dev_records": 5000,
+  "train_records": 15000,
+  "candidate_count": 48809,
+  "repeats": 2000,
+  "seed": 20261031,
+  "hashes": {
+    "dev": "bbe6be016bdb1a418362507024902b70587b951a884cf4a96a6d1246822cd07c",
+    "train": "984f0bea3932c8c5afd96d9cccac4895b87ec77f57bd3e825d832a17943cd5d3",
+    "neural_predictions": "6b0294b9180471c113fb0873406b31996e03f59d86a301f0cec99716a849d9ba",
+    "neural_run": "14fb7d6fbb440c825be3ffe11559cd3e6387f4d68336f15bc64195c1a1720afc",
+    "candidate_model": "6282bfebe887e8062ab92eab9984c586f60550f29b71def7c98915ba2e680d67"
+  },
+  "candidate_model_sklearn_version": "1.9.1",
+  "runtime_sklearn_version": "1.8.0",
+  "model_load_warnings": [
+    "Trying to unpickle estimator DictVectorizer from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator SGDClassifier from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ],
+  "metrics": {
+    "candidate": {
+      "tp": 8642,
+      "gold": 20300,
+      "pred": 14873,
+      "precision": 0.5810529146776037,
+      "recall": 0.4257142857142857,
+      "f1": 0.49139965314303585
+    },
+    "neural": {
+      "tp": 12289,
+      "gold": 20300,
+      "pred": 19110,
+      "precision": 0.6430664573521716,
+      "recall": 0.6053694581280789,
+      "f1": 0.6236488200964222
+    },
+    "candidate_per_type": {
+      "dis": {
+        "tp": 2402,
+        "gold": 4935,
+        "pred": 3709,
+        "precision": 0.6476139121056889,
+        "recall": 0.4867274569402229,
+        "f1": 0.5557612216566405
+      },
+      "sym": {
+        "tp": 1064,
+        "gold": 4130,
+        "pred": 2286,
+        "precision": 0.4654418197725284,
+        "recall": 0.2576271186440678,
+        "f1": 0.33167082294264333
+      },
+      "dru": {
+        "tp": 792,
+        "gold": 1440,
+        "pred": 1163,
+        "precision": 0.6809974204643164,
+        "recall": 0.55,
+        "f1": 0.6085286208221282
+      },
+      "equ": {
+        "tp": 58,
+        "gold": 238,
+        "pred": 113,
+        "precision": 0.5132743362831859,
+        "recall": 0.24369747899159663,
+        "f1": 0.33048433048433046
+      },
+      "pro": {
+        "tp": 916,
+        "gold": 2057,
+        "pred": 1552,
+        "precision": 0.5902061855670103,
+        "recall": 0.44530870199319394,
+        "f1": 0.5076198392906621
+      },
+      "bod": {
+        "tp": 2836,
+        "gold": 5883,
+        "pred": 4970,
+        "precision": 0.5706237424547284,
+        "recall": 0.48206697263301035,
+        "f1": 0.522620473601769
+      },
+      "ite": {
+        "tp": 185,
+        "gold": 923,
+        "pred": 487,
+        "precision": 0.3798767967145791,
+        "recall": 0.20043336944745396,
+        "f1": 0.26241134751773054
+      },
+      "mic": {
+        "tp": 333,
+        "gold": 584,
+        "pred": 494,
+        "precision": 0.6740890688259109,
+        "recall": 0.5702054794520548,
+        "f1": 0.6178107606679035
+      },
+      "dep": {
+        "tp": 56,
+        "gold": 110,
+        "pred": 99,
+        "precision": 0.5656565656565656,
+        "recall": 0.509090909090909,
+        "f1": 0.5358851674641149
+      }
+    },
+    "neural_per_type": {
+      "dis": {
+        "tp": 3656,
+        "gold": 4935,
+        "pred": 4882,
+        "precision": 0.7488734125358459,
+        "recall": 0.7408308004052685,
+        "f1": 0.7448303962514006
+      },
+      "sym": {
+        "tp": 1285,
+        "gold": 4130,
+        "pred": 2031,
+        "precision": 0.6326932545544067,
+        "recall": 0.31113801452784506,
+        "f1": 0.4171400746632041
+      },
+      "dru": {
+        "tp": 1251,
+        "gold": 1440,
+        "pred": 1716,
+        "precision": 0.7290209790209791,
+        "recall": 0.86875,
+        "f1": 0.7927756653992395
+      },
+      "equ": {
+        "tp": 111,
+        "gold": 238,
+        "pred": 198,
+        "precision": 0.5606060606060606,
+        "recall": 0.46638655462184875,
+        "f1": 0.5091743119266054
+      },
+      "pro": {
+        "tp": 1320,
+        "gold": 2057,
+        "pred": 2244,
+        "precision": 0.5882352941176471,
+        "recall": 0.6417112299465241,
+        "f1": 0.6138107416879796
+      },
+      "bod": {
+        "tp": 3882,
+        "gold": 5883,
+        "pred": 6607,
+        "precision": 0.587558649916755,
+        "recall": 0.6598674145843957,
+        "f1": 0.6216172938350681
+      },
+      "ite": {
+        "tp": 316,
+        "gold": 923,
+        "pred": 724,
+        "precision": 0.43646408839779005,
+        "recall": 0.3423618634886241,
+        "f1": 0.38372799028536736
+      },
+      "mic": {
+        "tp": 444,
+        "gold": 584,
+        "pred": 673,
+        "precision": 0.6597325408618128,
+        "recall": 0.7602739726027398,
+        "f1": 0.7064439140811456
+      },
+      "dep": {
+        "tp": 24,
+        "gold": 110,
+        "pred": 35,
+        "precision": 0.6857142857142857,
+        "recall": 0.21818181818181817,
+        "f1": 0.3310344827586207
+      }
+    }
+  },
+  "bootstrap": {
+    "micro": {
+      "lower_2_5_percentile": 0.12397721092997815,
+      "upper_97_5_percentile": 0.1405119151043064,
+      "fraction_at_or_below_zero": 0.0
+    },
+    "per_type": {
+      "dis": {
+        "lower_2_5_percentile": 0.17423651504060889,
+        "upper_97_5_percentile": 0.20496982315015946,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "sym": {
+        "lower_2_5_percentile": 0.06546301369653945,
+        "upper_97_5_percentile": 0.1054468802999349,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "dru": {
+        "lower_2_5_percentile": 0.15733598003551216,
+        "upper_97_5_percentile": 0.21122053027885931,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "equ": {
+        "lower_2_5_percentile": 0.10799924547882046,
+        "upper_97_5_percentile": 0.24946100415591935,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "pro": {
+        "lower_2_5_percentile": 0.08274190931825474,
+        "upper_97_5_percentile": 0.12912038452203836,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "bod": {
+        "lower_2_5_percentile": 0.08652444926391947,
+        "upper_97_5_percentile": 0.11269084558374931,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "ite": {
+        "lower_2_5_percentile": 0.08403955667576879,
+        "upper_97_5_percentile": 0.15764743598084685,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "mic": {
+        "lower_2_5_percentile": 0.05047379210293747,
+        "upper_97_5_percentile": 0.13297448564533815,
+        "fraction_at_or_below_zero": 0.0
+      },
+      "dep": {
+        "lower_2_5_percentile": -0.3203723522366944,
+        "upper_97_5_percentile": -0.08691707047531377,
+        "fraction_at_or_below_zero": 0.9985
+      }
+    }
+  },
+  "gold_groups": {
+    "seen_surface": {
+      "gold": 11813,
+      "candidate_tp": 8642,
+      "neural_tp": 8354,
+      "candidate_recall": 0.7315669178024211,
+      "neural_recall": 0.7071869973757725
+    },
+    "unseen_surface": {
+      "gold": 8487,
+      "candidate_tp": 0,
+      "neural_tp": 3935,
+      "candidate_recall": 0.0,
+      "neural_recall": 0.4636502886767998
+    },
+    "overlap_gold": {
+      "gold": 2201,
+      "candidate_tp": 629,
+      "neural_tp": 867,
+      "candidate_recall": 0.28577919127669243,
+      "neural_recall": 0.3939118582462517
+    },
+    "nonoverlap_gold": {
+      "gold": 18099,
+      "candidate_tp": 8013,
+      "neural_tp": 11422,
+      "candidate_recall": 0.4427316426321896,
+      "neural_recall": 0.6310845903088569
+    }
+  },
+  "length_groups": {
+    "1_to_64": {
+      "records": 3713,
+      "candidate": {
+        "tp": 4758,
+        "gold": 10814,
+        "pred": 8003,
+        "precision": 0.5945270523553667,
+        "recall": 0.4399852043647124,
+        "f1": 0.5057129191688368
+      },
+      "neural": {
+        "tp": 6829,
+        "gold": 10814,
+        "pred": 10381,
+        "precision": 0.6578364319429727,
+        "recall": 0.6314962086184576,
+        "f1": 0.6443972635055437
+      }
+    },
+    "65_to_180": {
+      "records": 1226,
+      "candidate": {
+        "tp": 3547,
+        "gold": 8596,
+        "pred": 6220,
+        "precision": 0.5702572347266881,
+        "recall": 0.4126337831549558,
+        "f1": 0.47880669546436283
+      },
+      "neural": {
+        "tp": 4963,
+        "gold": 8596,
+        "pred": 7833,
+        "precision": 0.6336014298480787,
+        "recall": 0.5773615635179153,
+        "f1": 0.6041755432466979
+      }
+    },
+    "over_180": {
+      "records": 61,
+      "candidate": {
+        "tp": 337,
+        "gold": 890,
+        "pred": 650,
+        "precision": 0.5184615384615384,
+        "recall": 0.37865168539325844,
+        "f1": 0.43766233766233764
+      },
+      "neural": {
+        "tp": 497,
+        "gold": 890,
+        "pred": 896,
+        "precision": 0.5546875,
+        "recall": 0.5584269662921348,
+        "f1": 0.5565509518477043
+      }
+    }
+  },
+  "gold_outcomes": {
+    "all": {
+      "both_correct": 7136,
+      "candidate_only": 1506,
+      "neural_only": 5153,
+      "neither_correct": 6505
+    },
+    "per_type": {
+      "dis": {
+        "both_correct": 2082,
+        "candidate_only": 320,
+        "neural_only": 1574,
+        "neither_correct": 959
+      },
+      "sym": {
+        "both_correct": 689,
+        "candidate_only": 375,
+        "neural_only": 596,
+        "neither_correct": 2470
+      },
+      "dru": {
+        "both_correct": 741,
+        "candidate_only": 51,
+        "neural_only": 510,
+        "neither_correct": 138
+      },
+      "equ": {
+        "both_correct": 50,
+        "candidate_only": 8,
+        "neural_only": 61,
+        "neither_correct": 119
+      },
+      "pro": {
+        "both_correct": 771,
+        "candidate_only": 145,
+        "neural_only": 549,
+        "neither_correct": 592
+      },
+      "bod": {
+        "both_correct": 2340,
+        "candidate_only": 496,
+        "neural_only": 1542,
+        "neither_correct": 1505
+      },
+      "ite": {
+        "both_correct": 137,
+        "candidate_only": 48,
+        "neural_only": 179,
+        "neither_correct": 559
+      },
+      "mic": {
+        "both_correct": 303,
+        "candidate_only": 30,
+        "neural_only": 141,
+        "neither_correct": 110
+      },
+      "dep": {
+        "both_correct": 23,
+        "candidate_only": 33,
+        "neural_only": 1,
+        "neither_correct": 53
+      }
+    }
+  },
+  "elapsed_seconds": 4.24755140100001,
+  "limitations": [
+    "same dev set was previously used to select best neural epoch",
+    "bootstrap is over validation rows; no official test score",
+    "category and length analyses are exploratory, not causal"
+  ]
+}

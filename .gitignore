@@ -1,0 +1,12 @@
+data/*
+!data/.gitkeep
+outputs/
+__pycache__/
+*.pyc
+.venv/
+models/
+
+
+knowledge/uploads/
+knowledge/user_manifest.json
+*.lock

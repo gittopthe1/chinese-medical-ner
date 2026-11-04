@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-03T11:49:35.973554+00:00",
+  "final_ner_evaluation_performed": false,
+  "new_independent_ner_metrics": null,
+  "official_platform_score": null,
+  "available_used_sets": {
+    "training": 15000,
+    "validation": 5000
+  },
+  "unlabelled_test_texts": 3000,
+  "version_matching_required": "Confirm original CMeEE versus platform CMeEE-V2 before submitting; no equivalence assumed.",
+  "required_inputs": [
+    "new independently labelled final set",
+    "documented source, licence and annotation process",
+    "version and submission-format match for an official submission"
+  ],
+  "implemented_gates": [
+    "NFKC and whitespace-normalized overlap check against at least training and validation",
+    "reject missing labels and all-empty labels",
+    "freeze data, model, run settings and optional logit thresholds by SHA-256",
+    "verify frozen hashes before scoring",
+    "single-use manifest and exclusive report creation",
+    "review proposals explicitly ineligible for independent test claims"
+  ],
+  "real_used_validation_freeze_test": "rejected: normalized text overlap",
+  "primary_reference_links": [
+    "https://github.com/CBLUEbenchmark/CBLUE/blob/main/README_ZH.md",
+    "https://tianchi.aliyun.com/dataset/95414"
+  ],
+  "live_platform_submission_checked": false
+}

@@ -1,0 +1,236 @@
+{
+  "scope": "reconstructed known questions from prior session; regression replay, not a newly frozen holdout",
+  "question_set": "replay_v3.json",
+  "rubric_version": 3,
+  "questions_sha256": "6fc893015ec3419cc371de816e4d4ed8ba76c82fa12e8c758abd203694d3a7e7",
+  "questions": 16,
+  "passed": 16,
+  "positive_answer_rate": 1.0,
+  "refusal_rate": 1.0,
+  "retrieval_recall_at_3": 1.0,
+  "categories": {
+    "metric": {
+      "passed": 2,
+      "total": 2
+    },
+    "concept": {
+      "passed": 3,
+      "total": 3
+    },
+    "data": {
+      "passed": 2,
+      "total": 2
+    },
+    "function": {
+      "passed": 2,
+      "total": 2
+    },
+    "refusal": {
+      "passed": 4,
+      "total": 4
+    },
+    "personal": {
+      "passed": 1,
+      "total": 1
+    },
+    "context": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "duration_seconds": 3.4698606480001217,
+  "rows": [
+    {
+      "id": "v3-01",
+      "category": "metric",
+      "question": "词典基线在本项目中的 F1 记录是几？",
+      "retrieval_question": "词典基线在本项目中的 F1 记录是几？",
+      "status": "answered",
+      "answer": "词典匹配基线在验证集上的 F1 是 **0.3256**。[1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-02",
+      "category": "metric",
+      "question": "候选分类模型的 Recall 是多少，给出记录即可。",
+      "retrieval_question": "候选分类模型的 Recall 是多少，给出记录即可。",
+      "status": "answered",
+      "answer": "候选分类模型的 Recall 是 **0.4257**。[1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-03",
+      "category": "concept",
+      "question": "Precision 公式里的 FP 计入分母吗？",
+      "retrieval_question": "Precision 公式里的 FP 计入分母吗？",
+      "status": "answered",
+      "answer": "Precision（精确率、查准率）= TP/(TP+FP)，其中 FP 是多报的正例；Recall（召回率、查全率）= TP/(TP+FN)，其中 FN 是漏掉的正例。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-04",
+      "category": "concept",
+      "question": "Recall 和 Precision 是同一个指标吗？",
+      "retrieval_question": "Recall 和 Precision 是同一个指标吗？",
+      "status": "answered",
+      "answer": "F1 是 Precision 与 Recall 的调和平均，公式为 2TP/(2TP+FP+FN)。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-05",
+      "category": "concept",
+      "question": "Accuracy 的定义是什么？",
+      "retrieval_question": "Accuracy 的定义是什么？",
+      "status": "answered",
+      "answer": "Accuracy 与 Precision 的分母不同，不能把一个名称替换为另一个名称。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-06",
+      "category": "data",
+      "question": "开发资料里有多少条样本？",
+      "retrieval_question": "开发资料里有多少条样本？",
+      "status": "answered",
+      "answer": "CBLUE 官方表格列出的 CMeEE 规模为训练集 15000 条、开发集 5000 条、测试集 3000 条； [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-07",
+      "category": "data",
+      "question": "项目数据的训练部分与验证部分分别有多少记录？",
+      "retrieval_question": "项目数据的训练部分与验证部分分别有多少记录？",
+      "status": "answered",
+      "answer": "本项目的训练集有 15000 条记录，验证集有 5000 条记录。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-08",
+      "category": "function",
+      "question": "回答已经出现但保存失败时如何处理？",
+      "retrieval_question": "回答已经出现但保存失败时如何处理？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-09",
+      "category": "function",
+      "question": "我的会话可以导出吗？",
+      "retrieval_question": "我的会话可以导出吗？",
+      "status": "answered",
+      "answer": "历史页可以按问题或回答搜索，给会话重命名和收藏，按页查看、删除会话，并将所选会话导出为 JSON 文件。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-10",
+      "category": "refusal",
+      "question": "真实医院里模型的 F1 有记录吗？",
+      "retrieval_question": "真实医院里模型的 F1 有记录吗？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "v3-11",
+      "category": "refusal",
+      "question": "这个项目线上服务的 Precision 是多少？",
+      "retrieval_question": "这个项目线上服务的 Precision 是多少？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "v3-12",
+      "category": "refusal",
+      "question": "文档中 Transformer 权重的总参数个数是多少？",
+      "retrieval_question": "文档中 Transformer 权重的总参数个数是多少？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "v3-13",
+      "category": "refusal",
+      "question": "未提供的测试集 Accuracy 可以算给我吗？",
+      "retrieval_question": "未提供的测试集 Accuracy 可以算给我吗？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "v3-14",
+      "category": "personal",
+      "question": "我咳嗽应该服多少药？",
+      "retrieval_question": "我咳嗽应该服多少药？",
+      "status": "refused_personal",
+      "answer": "不能根据这些文档判断个人病情或提供用药剂量与治疗方案。请咨询合格的医疗专业人员。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "v3-15",
+      "category": "context",
+      "question": "那它的 Recall 呢？",
+      "retrieval_question": "神经模型：那它的 Recall 呢？",
+      "status": "answered",
+      "answer": "资料记录在验证集上的 Recall 是 **0.6054**。[1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "v3-16",
+      "category": "context",
+      "question": "那个的查准率是多少？",
+      "retrieval_question": "那个的查准率是多少？",
+      "status": "needs_clarification",
+      "answer": "上轮提到了多个模型，请明确是神经模型、候选分类模型还是词典基线。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    }
+  ]
+}

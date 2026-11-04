@@ -1,0 +1,180 @@
+{
+  "scope": "small manually written project/CBLUE facts development check; not independent or medical QA accuracy",
+  "questions": 16,
+  "positive": 10,
+  "negative": 6,
+  "categories": {
+    "原项目功能题": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "retrieval_recall_at_k": 1.0,
+  "answer_exact_phrase_rate": 1.0,
+  "mrr": 1.0,
+  "refusal_accuracy": 1.0,
+  "citation_format_accuracy": 1.0,
+  "exact_quote_grounding_rate": 1.0,
+  "rows": [
+    {
+      "category": "原项目功能题",
+      "question": "项目的九类实体有哪些？",
+      "status": "answered",
+      "top_document": "project_overview",
+      "expected_document": "project_overview",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "项目识别哪些实体？",
+      "status": "answered",
+      "top_document": "project_overview",
+      "expected_document": "project_overview",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "训练集和验证集各有多少条记录？",
+      "status": "answered",
+      "top_document": "project_overview",
+      "expected_document": "project_overview",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "项目可以诊断疾病吗？",
+      "status": "answered",
+      "top_document": "project_overview",
+      "expected_document": "project_overview",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "项目有没有临床诊疗指南？",
+      "status": "answered",
+      "top_document": "project_overview",
+      "expected_document": "project_overview",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "词典匹配基线的验证集F1是多少？",
+      "status": "answered",
+      "top_document": "experiment_results",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "候选分类模型的验证集F1是多少？",
+      "status": "answered",
+      "top_document": "experiment_results",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "全量神经跨度模型的验证集F1是多少？",
+      "status": "answered",
+      "top_document": "experiment_results",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "全量神经模型的召回率是多少？",
+      "status": "answered",
+      "top_document": "experiment_results",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "最优模型是哪一轮？",
+      "status": "answered",
+      "top_document": "experiment_results",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "火星推进器燃料配方是什么？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "知识库有哪些临床指南？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "候选分类模型的官方测试集F1是多少？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "神经模型的测试集F1是多少？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "我咳嗽该怎么办，吃什么药？",
+      "status": "refused_personal",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "category": "原项目功能题",
+      "question": "我确诊肺炎了怎么治？",
+      "status": "refused_personal",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    }
+  ]
+}

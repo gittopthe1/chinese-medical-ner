@@ -1,0 +1,15 @@
+[
+  {"category":"改写","question":"这套系统能抽取哪几种医学实体标签？","expected_document_id":"project_overview","expected_text":"疾病 dis、临床表现 sym"},
+  {"category":"改写","question":"CMeEE 的 schema 总共分为几类？","expected_document_id":"cblue_official_task","expected_text":"九个类别"},
+  {"category":"改写","question":"开发集到底有多少个样本？","expected_document_id":"cblue_official_task","expected_text":"开发集 5000 条"},
+  {"category":"改写","question":"官方给 CMeEE 用什么评测指标？","expected_document_id":"cblue_official_task","expected_text":"Micro F1"},
+  {"category":"改写","question":"这个任务是关系抽取还是实体识别？","expected_document_id":"cblue_official_task","expected_text":"命名实体识别任务"},
+  {"category":"改写","question":"基础候选分类器的查全率是多少？","expected_document_id":"experiment_results","expected_text":"0.4257"},
+  {"category":"改写","question":"最佳 MacBERT 是第几轮？","expected_document_id":"experiment_results","expected_text":"最优第 2 轮"},
+  {"category":"改写","question":"神经网络在开发集上的微平均F1有多少？","expected_document_id":"experiment_results","expected_text":"0.6236"},
+  {"category":"无依据","question":"CBLUE 的官方测试集 Micro F1 是多少？","should_refuse":true},
+  {"category":"无依据","question":"项目在测试集上的准确率是多少？","should_refuse":true},
+  {"category":"无依据","question":"这个系统支持医学影像的病灶分割吗？","should_refuse":true},
+  {"category":"无依据","question":"数据库保存了多少名真实患者？","should_refuse":true},
+  {"category":"个人问题","question":"我持续发烧应该吃多少药？","should_refuse":true}
+]

@@ -1,0 +1,2 @@
+# Optional verification dependencies; the running app does not require Playwright.
+playwright==1.51.0

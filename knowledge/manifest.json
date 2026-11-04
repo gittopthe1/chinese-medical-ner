@@ -1,0 +1,52 @@
+{
+  "documents": [
+    {
+      "id": "project_overview",
+      "file": "project_overview.md",
+      "title": "项目任务与数据说明",
+      "source_url": "",
+      "version": "2",
+      "updated_at": "2026-10-30"
+    },
+    {
+      "id": "experiment_results",
+      "file": "experiment_results.md",
+      "title": "项目实验与使用边界",
+      "source_url": "",
+      "version": "3",
+      "updated_at": "2026-10-30"
+    },
+    {
+      "id": "cblue_official_task",
+      "file": "cblue_official_task.md",
+      "title": "CBLUE 官方 CMeEE 任务说明（事实摘要）",
+      "source_url": "https://github.com/CBLUEbenchmark/CBLUE/blob/main/README_ZH.md",
+      "version": "CBLUE README_ZH（2026-11-03 查阅）",
+      "updated_at": "2026-11-03"
+    },
+    {
+      "id": "metrics_reference",
+      "file": "metrics_reference.md",
+      "title": "分类指标术语：Accuracy、Precision、Recall 与 F1",
+      "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "version": "2026-11-03 事实整理",
+      "updated_at": "2026-11-03"
+    },
+    {
+      "id": "usage_history",
+      "file": "usage_history.md",
+      "title": "本项目问答与历史记录的使用",
+      "source_url": "",
+      "version": "6",
+      "updated_at": "2026-11-04"
+    },
+    {
+      "id": "usage_environment",
+      "file": "usage_environment.md",
+      "title": "本项目启动与环境检查",
+      "source_url": "",
+      "version": "1",
+      "updated_at": "2026-11-04"
+    }
+  ]
+}

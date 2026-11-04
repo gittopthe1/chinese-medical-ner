@@ -1,0 +1,13 @@
+{
+  "selected": 100,
+  "manually_reviewed": 0,
+  "source": "already used validation predictions",
+  "eligible_for_independent_test": false,
+  "seed": 20261103,
+  "record_error_counts": {
+    "漏检": 90,
+    "多检": 72,
+    "分类不一致": 20,
+    "边界不一致": 26
+  }
+}

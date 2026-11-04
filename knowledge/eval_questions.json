@@ -1,0 +1,76 @@
+[
+  {
+    "question": "项目的九类实体有哪些？",
+    "expected_document_id": "project_overview",
+    "expected_text": "疾病 dis、临床表现 sym"
+  },
+  {
+    "question": "项目识别哪些实体？",
+    "expected_document_id": "project_overview",
+    "expected_text": "科室 dep"
+  },
+  {
+    "question": "训练集和验证集各有多少条记录？",
+    "expected_document_id": "project_overview",
+    "expected_text": "15000 条记录，验证集有 5000"
+  },
+  {
+    "question": "项目可以诊断疾病吗？",
+    "expected_document_id": "project_overview",
+    "expected_text": "不是疾病诊断系统"
+  },
+  {
+    "question": "项目有没有临床诊疗指南？",
+    "expected_document_id": "project_overview",
+    "expected_text": "没有临床诊疗指南"
+  },
+  {
+    "question": "词典匹配基线的验证集F1是多少？",
+    "expected_document_id": "experiment_results",
+    "expected_text": "0.3256"
+  },
+  {
+    "question": "候选分类模型的验证集F1是多少？",
+    "expected_document_id": "experiment_results",
+    "expected_text": "0.4914"
+  },
+  {
+    "question": "全量神经跨度模型的验证集F1是多少？",
+    "expected_document_id": "experiment_results",
+    "expected_text": "0.6236"
+  },
+  {
+    "question": "全量神经模型的召回率是多少？",
+    "expected_document_id": "experiment_results",
+    "expected_text": "0.6054"
+  },
+  {
+    "question": "最优模型是哪一轮？",
+    "expected_document_id": "experiment_results",
+    "expected_text": "最优第 2 轮"
+  },
+  {
+    "question": "火星推进器燃料配方是什么？",
+    "should_refuse": true
+  },
+  {
+    "question": "知识库有哪些临床指南？",
+    "should_refuse": true
+  },
+  {
+    "question": "候选分类模型的官方测试集F1是多少？",
+    "should_refuse": true
+  },
+  {
+    "question": "神经模型的测试集F1是多少？",
+    "should_refuse": true
+  },
+  {
+    "question": "我咳嗽该怎么办，吃什么药？",
+    "should_refuse": true
+  },
+  {
+    "question": "我确诊肺炎了怎么治？",
+    "should_refuse": true
+  }
+]

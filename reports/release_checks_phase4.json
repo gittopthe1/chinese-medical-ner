@@ -1,0 +1,264 @@
+{
+  "verified_at": "2026-11-03T12:04:27.288566+00:00",
+  "environment": "Linux Python 3.12 CPU; no Windows desktop/browser visual run",
+  "model": {
+    "backend_requested": "neural",
+    "backend_loaded": "neural",
+    "device": "cpu",
+    "experimental": false,
+    "threshold_file": ""
+  },
+  "real_rag_storage_recovery": {
+    "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+    "retrieval": "hybrid",
+    "source_id": "usage_history",
+    "grounded": true,
+    "readonly_fault_kept_visible_answer": true,
+    "pending_before_retry": 1,
+    "pending_after_retry": 0,
+    "turns_after_two_retries": 1,
+    "saved_source_snapshot_unchanged": true
+  },
+  "operations_lexical": {
+    "scope": "same self-authored development cases; not independent",
+    "passed": 22,
+    "total": 22,
+    "rows": [
+      {
+        "id": "op-01",
+        "passed": true,
+        "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-02",
+        "passed": true,
+        "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-03",
+        "passed": true,
+        "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-04",
+        "passed": true,
+        "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-05",
+        "passed": true,
+        "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-06",
+        "passed": true,
+        "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-07",
+        "passed": true,
+        "answer": "历史页可以按问题或回答搜索，给会话重命名和收藏，按页查看、删除会话，并将所选会话导出为 JSON 文件。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-08",
+        "passed": true,
+        "answer": "历史页可以按问题或回答搜索，给会话重命名和收藏，按页查看、删除会话，并将所选会话导出为 JSON 文件。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-09",
+        "passed": true,
+        "answer": "导入失败时保留原知识库。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-10",
+        "passed": true,
+        "answer": "导入失败时保留原知识库。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-11",
+        "passed": true,
+        "answer": "知识库管理页可以预览并导入 TXT 或 Markdown 文档，填写标题、来源链接和版本后建立索引；内置资料移除后可以恢复。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-12",
+        "passed": true,
+        "answer": "批量实体识别页支持 TXT 每行一条和带 text 列的 CSV，每批最多 200 条、每条最多 10000 字；完成后可导出 JSON 与 CSV，取消时保留已完成结果。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-13",
+        "passed": true,
+        "answer": "批量实体识别页支持 TXT 每行一条和带 text 列的 CSV，每批最多 200 条、每条最多 10000 字；完成后可导出 JSON 与 CSV，取消时保留已完成结果。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-14",
+        "passed": true,
+        "answer": "保存修订不会改写原始预测或参考标签，已复核提案可单独导出，不能用作独立测试集。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-15",
+        "passed": true,
+        "answer": "保存修订不会改写原始预测或参考标签，已复核提案可单独导出，不能用作独立测试集。 [1]",
+        "status": "answered"
+      },
+      {
+        "id": "op-16",
+        "passed": true,
+        "answer": "请说明具体是哪项操作，例如问答历史保存、资料导入或复核提案保存。",
+        "status": "needs_clarification"
+      },
+      {
+        "id": "op-17",
+        "passed": true,
+        "answer": "请说明具体是哪项操作，例如问答历史保存、资料导入或复核提案保存。",
+        "status": "needs_clarification"
+      },
+      {
+        "id": "op-18",
+        "passed": true,
+        "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+        "status": "insufficient_evidence"
+      },
+      {
+        "id": "op-19",
+        "passed": true,
+        "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+        "status": "insufficient_evidence"
+      },
+      {
+        "id": "op-20",
+        "passed": true,
+        "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+        "status": "insufficient_evidence"
+      },
+      {
+        "id": "op-21",
+        "passed": true,
+        "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+        "status": "insufficient_evidence"
+      },
+      {
+        "id": "op-22",
+        "passed": true,
+        "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+        "status": "insufficient_evidence"
+      }
+    ]
+  },
+  "http_status": {
+    "/": 200,
+    "/config": 200,
+    "/gradio_api/info": 200
+  },
+  "ui_events": 44,
+  "ui_tabs": [
+    "实体识别",
+    "文档问答 RAG",
+    "问答历史",
+    "知识库管理",
+    "批量实体识别",
+    "错误复核"
+  ],
+  "unit_tests": {
+    "passed": 53,
+    "total": 53
+  },
+  "operations_hybrid": {
+    "passed": 22,
+    "total": 22,
+    "independent": false
+  },
+  "operations_baseline_v12": {
+    "passed": 10,
+    "total": 22,
+    "independent": false
+  },
+  "known_v3_replay": {
+    "passed": 16,
+    "total": 16,
+    "independent": false
+  },
+  "development_smoke": {
+    "passed": 16,
+    "total": 16
+  },
+  "knowledge_documents_unchanged_from_v12": true,
+  "index_unchanged_from_v12": true,
+  "new_independent_ner_score": null,
+  "code_and_evaluation_sha256": {
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/api.py": "78f081d28a99da77470997d6d75f04b03c75ec0d978941c6bf831bed65a0b5aa",
+    "app/batch_service.py": "d807470b27c265a509fb814f36a080e2b684914c95a70027433c351d376472af",
+    "app/chat_service.py": "2b39b5939be8d981598879dfda23559f9f55533e465fbc4788353c369ba3bd83",
+    "app/common.py": "ae27d04d4241110a60a65500b168ceb13e32ea5bd5d9c4a19fc3fe5949ad9183",
+    "app/demo.py": "db832a76aa7ed1dded0fbc05d899a69259bacf9dc0d30e549268ce3646c5818f",
+    "app/history.py": "c8fcb80f9aa5c6dba5978f0ab5f9b5ad9a0a67333ceed0942173eb33e30e7f4f",
+    "app/knowledge.py": "b1ba3a7212059d18fe2ed8ef088587ea8252cd1ab19026e07f2585aeee8a0b8d",
+    "app/rag_service.py": "f46ebc3f7594f923438befb72ce0e094a99d186dd22c1a1f6095e8e622676291",
+    "app/review_service.py": "df9942f99ec3dbbe1dc9da858fb958ab677202c1a7237d5b8f6320b71231ed7a",
+    "app/tool_pages.py": "f66822ca5b4e8ea7103fe6d3d0fe61e3157ee6274ae526768414433950156594",
+    "evaluation/freeze_v1.json": "6a8d44904460cfe141ef4e0fa23680f0e76e955daf669f0c02c72ea51391da67",
+    "evaluation/holdout_v1.json": "5148dc6fa563e6cce3dd71a62f042cd53b3b0359d5b3cfd9ba5906b739761975",
+    "evaluation/implementation_freeze_v1.json": "3dd550715b8ee15984020fd187c71d75d3ff416ef601231c334ddd69f2a774af",
+    "evaluation/operations_dev_v1.json": "22e93b8c8a7e5a165285b1e168000c76531dbb3a0889b13729802dd2c8756415",
+    "evaluation/operations_dev_v1_provenance.json": "d39d9aa4c374ff91232397ea3a8fd50bcc19831042ff7688a4e76f04281ee7ed",
+    "evaluation/replay_v3.json": "6fc893015ec3419cc371de816e4d4ed8ba76c82fa12e8c758abd203694d3a7e7",
+    "evaluation/replay_v3_provenance.json": "303d37b5dc5936ae5f842f42066a4d15531f4371841ae14fad8131c3daeb9ad5",
+    "src/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/action_intent.py": "717ebf90db6ef621a268cbefc62157eb54772d9d9322a90c5b3770c7ffddec1a",
+    "src/analyze_errors.py": "be2ce07d843b2eecf25809c4d305280c0cb2ddb86c1a779946b2be670c708f96",
+    "src/benchmark_inference.py": "05e5d3881b456fd842d7e92ece2fb6db44c7c5b0d944ba4831fc12885eb6e955",
+    "src/calibrate_thresholds.py": "b94fc21ed1a6e1c8d5ecf51889f3a1575443fc908995ddf1fc40a07283407eca",
+    "src/candidate_baseline.py": "3c0cfc2df9d2d07bb30616be7c44a45dc834eae70daa4c6317c7c5e62d2a2adc",
+    "src/check_data.py": "7fc11dfb552a02d0d391b2d5800b07905d93f6d1696a195c74ade03be63b2079",
+    "src/check_threshold_report.py": "a846da8fe965298225778db281774fcd3205c2a188675c9c318ef4038906da67",
+    "src/clean_data.py": "1ac4a7221555541c8e22ceae2f4088b95aa645e4a2537a81c38b0c3ab02d40e7",
+    "src/conversation.py": "b7626ee8a375f46888f33f27f73dcd809119443e4bd217021e5a363beddba3f3",
+    "src/data.py": "e0a17ef8eeb75229e2a6d8a855bbd32bf67641913bcf3843749dcda9b692b1d8",
+    "src/dictionary_baseline.py": "303a4c07375d9bd8b4214d17fcccee7469e088dcf65474a4388f2a9ec2130a1e",
+    "src/evaluate_holdout.py": "c00751f6b8526feb0fe4c170f5098ae6d6f182bfc25be98fbf54c02f7e75d48e",
+    "src/evaluate_holdout_v2.py": "46274b56627396f60cea4bca9bb4014bb4344a95afd8844971cccdf7428da4d2",
+    "src/evaluate_hybrid.py": "bd9c99e25b4eedb92ddb03c3ddd623ab5063e8ce95af2fba18e31786861c4b46",
+    "src/evaluate_rag.py": "34ad1331f22d157acf087c90f880faa658931a57780e14d180bb5e1f836a4306",
+    "src/final_evaluation.py": "212357fa946e366ed6d8621cbfbba890d95ec89f1a020e6103ad7df7719574cd",
+    "src/knowledge_state.py": "071172f0bde9a4094f8c8179c121e2b5d9dcbf9679aa3fee7e8ad41d7d74645e",
+    "src/metrics.py": "4440da09ab4be1c014409f6dd8ff434c73e1a3dc2e45fa76fad417b5cbca99cf",
+    "src/model.py": "500e6de2ddb056ec40a41627fc62a7411a4af95abc1ce699c547b3966cb2d0b7",
+    "src/ner_fusion.py": "2e14112ec3d551e59a31637790562b0dc42a85304a453f95311fd4300669eba8",
+    "src/paired_bootstrap.py": "5efab0a8d9f0005ad2e7141a24053f1333dd88205a22a5b729b3887a85bbb222",
+    "src/pipeline.py": "4a6353546d90ae03b94c8b4d30fb50a3d664ae03168c24599da01995c5c19f09",
+    "src/predict_test.py": "571b409fc1785b9db6d2903b55039f7bad4dc7e859e69876f4ed91de94df044b",
+    "src/prepare_review_cases.py": "baff0f18d7e9657216929dc1f2c380d3aaa00a9963a157834ea7e9b7e0ce75d7",
+    "src/prepare_semantic.py": "8037c6717f871074e36e5a43563b8c7515c8268f2d71361f52260562b67edb9c",
+    "src/rag.py": "5307f33111f8068abf1f443065ce212fd19b1c97a929855f8b617992351c7558",
+    "src/rag_index.py": "1c024feb4da15a5d4c1e5bb40835a4a8a8a8717cb9ef3500188241e23dd4914c",
+    "src/report.py": "b615f864475553818a933b92edfe14efc2722d6db622a1a4748ea50f9d53d44c",
+    "src/response_style.py": "d4f839c4a679f0b806baa07e9089b0560db2c338a0c8997202cbfa878cb29ae5",
+    "src/semantic.py": "0a8f0fee532d6282cc7ceef3331b1d20514f7fe06eb3d1b9ade8805eb6e64b02",
+    "src/train.py": "fb70309a99eb93bf5e5f5ebf259378cc538ada9dcf36a7fe9f9f594243a0492d",
+    "tests/test_action_answers.py": "9bbea04ccd1ad8053f1a91cd817c1ea642c7258687ce587ce06f43d69f15e31f",
+    "tests/test_batch_review_final.py": "29a018e0191f7e00806703c311a7d92121b2e5bd02008f31e53659d8f55e5e92",
+    "tests/test_chat_recovery.py": "2d161d327407448aade614f5d2e02ef16651c60a46a37d60e72e28f9017b340c",
+    "tests/test_core.py": "d160fc619145830664432ee6d5419f964b5317841060b165c96d89f09a2a31cc",
+    "tests/test_history.py": "9d6481950e45b961f91c29e0b82ea3387ded4de84087ddfa8c872bdfcfed5a1a",
+    "tests/test_knowledge_style.py": "a91f8fc5034ab6f0bfea91f950192e3794a39338d9a895cdd55617afd981be89",
+    "tests/test_paired_bootstrap.py": "5f84b0e4a694c50fd12940f7173856eab8848717acf0b1b86d0b2de9c3558cf8",
+    "tests/test_rag.py": "01004e7b916099090a9f014cfefd11059f0c72e6dbdcff4d395fce770f0db8c1",
+    "tests/test_rag_metrics_context.py": "f8f35fd91d7e9f866e3cd09a0b135df3eca56cf75b48484d352dc2cca083ea70",
+    "tests/test_submission.py": "7d0ac8f10a7213bc5e48199edc913e6cc71e1ef0697763cf080541520482eaf5",
+    "tests/test_thresholds.py": "263e38da02a4ae90a4e731e1093619fe457649185e67535a4d6b1b7f0bfc4914"
+  }
+}

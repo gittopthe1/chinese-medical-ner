@@ -1,0 +1,25 @@
+{
+  "source": "data/CMeEE_train.json",
+  "destination": "data/processed/CMeEE_train.json",
+  "removed": [
+    {
+      "row": 6051,
+      "entity": {
+        "start_idx": 16,
+        "end_idx": 15,
+        "type": "pro",
+        "entity": ""
+      }
+    },
+    {
+      "row": 6421,
+      "entity": {
+        "start_idx": 15,
+        "end_idx": 14,
+        "type": "mic",
+        "entity": ""
+      }
+    }
+  ],
+  "records": 15000
+}

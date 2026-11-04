@@ -1,0 +1,45 @@
+{
+  "source": "https://www.kaggle.com/code/gugugafeng/cmeee?scriptVersionId=363553309",
+  "source_note": "2026-10-30 从 Kaggle 私有运行版本的 run.json 页面与 Notebook 输出核对；本文件是指标摘要，不是原始 run.json",
+  "status": "successful",
+  "train_records": 15000,
+  "dev_records": 5000,
+  "model": "hfl/chinese-macbert-base",
+  "device": "cuda (Tesla T4)",
+  "epochs": 3,
+  "best_epoch": 2,
+  "batch_size": 4,
+  "learning_rate": 0.00002,
+  "seed": 42,
+  "window_size": 180,
+  "overlap": 112,
+  "max_length": 256,
+  "epoch_log": [
+    {"epoch": 1, "loss": 0.7740, "dev_micro_f1": 0.5797},
+    {"epoch": 2, "loss": 0.5303, "dev_micro_f1": 0.6236},
+    {"epoch": 3, "loss": 0.4429, "dev_micro_f1": 0.6022}
+  ],
+  "run_duration_seconds": 2927.4,
+  "best_checkpoint_elapsed_seconds": 1855.0212552547455,
+  "micro": {
+    "tp": 12289,
+    "gold": 20300,
+    "pred": 19110,
+    "precision": 0.6430664573521716,
+    "recall": 0.6053694581280789,
+    "f1": 0.6236488200964222
+  },
+  "per_type": {
+    "dis": {"tp": 3656, "gold": 4935, "pred": 4882, "f1": 0.7448303962514006},
+    "sym": {"tp": 1285, "gold": 4130, "pred": 2031, "f1": 0.4171400746632041},
+    "dru": {"tp": 1251, "gold": 1440, "pred": 1716, "f1": 0.7927756653992395},
+    "equ": {"tp": 111, "gold": 238, "pred": 198, "f1": 0.5091743119266054},
+    "pro": {"tp": 1320, "gold": 2057, "pred": 2244, "f1": 0.6138107416879796},
+    "bod": {"tp": 3882, "gold": 5883, "pred": 6607, "f1": 0.6216172938350681},
+    "ite": {"tp": 316, "gold": 923, "pred": 724, "f1": 0.38372799028536736},
+    "mic": {"tp": 444, "gold": 584, "pred": 673, "f1": 0.7064439140811456},
+    "dep": {"tp": 24, "gold": 110, "pred": 35, "f1": 0.3310344827586207}
+  },
+  "model_archive": "CMeEE_neural_best.zip",
+  "model_archive_size_bytes": 385065269
+}

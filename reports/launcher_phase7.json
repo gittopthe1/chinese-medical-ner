@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-04T15:17:07.210330+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "powershell": "7.4.6",
+  "syntax_parsed": true,
+  "candidate_check_only_no_install_or_rebuild": true,
+  "candidate_startup_flow": true,
+  "missing_neural_stops_before_page": true,
+  "ambiguous_neural_requires_path": true,
+  "port_forwarded": true,
+  "personal_files_preserved": true,
+  "windows_tested": false,
+  "limits": "Executed on Linux with a POSIX Python shim; pip installation and final app server were intercepted. Not Windows 5.1 or Windows desktop verification."
+}

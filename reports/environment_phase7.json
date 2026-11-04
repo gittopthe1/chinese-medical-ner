@@ -1,0 +1,216 @@
+{
+  "format": "cmeee-environment-v1",
+  "checked_at": "2026-11-04T15:20:16.014527+00:00",
+  "interpreter": {
+    "path": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/../../phase6_env/bin/python",
+    "version": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+    "virtual_environment": true
+  },
+  "settings": {
+    "project": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction",
+    "requested_backend": "candidate",
+    "selected_backend": "candidate",
+    "retrieval": "auto"
+  },
+  "probe": true,
+  "checks": [
+    {
+      "id": "python",
+      "title": "Python 环境",
+      "status": "ok",
+      "detail": "3.12.14 · /workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/../../phase6_env/bin/python",
+      "action": ""
+    },
+    {
+      "id": "dependency:torch",
+      "title": "torch",
+      "status": "ok",
+      "detail": "已安装 2.15.0+cpu；项目要求 >=2.6,<3",
+      "action": ""
+    },
+    {
+      "id": "dependency:transformers",
+      "title": "transformers",
+      "status": "ok",
+      "detail": "已安装 4.57.6；项目要求 >=4.57,<5",
+      "action": ""
+    },
+    {
+      "id": "dependency:gradio",
+      "title": "gradio",
+      "status": "ok",
+      "detail": "已安装 5.50.0；项目要求 >=5.49,<6",
+      "action": ""
+    },
+    {
+      "id": "dependency:huggingface-hub",
+      "title": "huggingface-hub",
+      "status": "ok",
+      "detail": "已安装 0.36.2；项目要求 >=0.34,<1",
+      "action": ""
+    },
+    {
+      "id": "dependency:fastapi",
+      "title": "fastapi",
+      "status": "ok",
+      "detail": "已安装 0.162.0；项目要求 >=0.115,<1",
+      "action": ""
+    },
+    {
+      "id": "dependency:uvicorn",
+      "title": "uvicorn",
+      "status": "ok",
+      "detail": "已安装 0.54.0；项目要求 >=0.30,<1",
+      "action": ""
+    },
+    {
+      "id": "dependency:httpx",
+      "title": "httpx",
+      "status": "ok",
+      "detail": "已安装 0.28.1；项目要求 >=0.27,<1",
+      "action": ""
+    },
+    {
+      "id": "dependency:scikit-learn",
+      "title": "scikit-learn",
+      "status": "ok",
+      "detail": "已安装 1.8.0；项目要求 >=1.5,<2",
+      "action": ""
+    },
+    {
+      "id": "dependency:filelock",
+      "title": "filelock",
+      "status": "ok",
+      "detail": "已安装 4.2.4；项目要求 >=3.16,<5",
+      "action": ""
+    },
+    {
+      "id": "backend",
+      "title": "实体模型模式",
+      "status": "ok",
+      "detail": "candidate",
+      "action": ""
+    },
+    {
+      "id": "selected_model",
+      "title": "当前实体模型",
+      "status": "info",
+      "detail": "candidate · /workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs/candidate_baseline.joblib",
+      "action": ""
+    },
+    {
+      "id": "candidate_weights",
+      "title": "候选分类模型",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs/candidate_baseline.joblib",
+      "action": ""
+    },
+    {
+      "id": "retrieval",
+      "title": "检索模式",
+      "status": "ok",
+      "detail": "auto",
+      "action": ""
+    },
+    {
+      "id": "knowledge_index",
+      "title": "知识索引",
+      "status": "ok",
+      "detail": "6 份资料，11 个片段；实际检索 hybrid",
+      "action": ""
+    },
+    {
+      "id": "semantic_files",
+      "title": "离线语义模型",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/models/bge-small-zh-v1.5",
+      "action": ""
+    },
+    {
+      "id": "storage:CHAT_HISTORY_DB",
+      "title": "写入位置 CHAT_HISTORY_DB",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs",
+      "action": ""
+    },
+    {
+      "id": "storage:REVIEW_DB",
+      "title": "写入位置 REVIEW_DB",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs",
+      "action": ""
+    },
+    {
+      "id": "storage:RAG_INDEX",
+      "title": "写入位置 RAG_INDEX",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs",
+      "action": ""
+    },
+    {
+      "id": "storage:BATCH_DIR",
+      "title": "写入位置 BATCH_DIR",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs/batches",
+      "action": ""
+    },
+    {
+      "id": "storage:BACKUP_DIR",
+      "title": "写入位置 BACKUP_DIR",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs/backups",
+      "action": ""
+    },
+    {
+      "id": "storage:USER_DATA_LOCK",
+      "title": "写入位置 USER_DATA_LOCK",
+      "status": "ok",
+      "detail": "/workspace/scratch/79729b6a1bdd/phase7_work/medical-entity-extraction/outputs",
+      "action": ""
+    },
+    {
+      "id": "database:CHAT_HISTORY_DB",
+      "title": "数据文件 CHAT_HISTORY_DB",
+      "status": "info",
+      "detail": "首次使用时创建。",
+      "action": ""
+    },
+    {
+      "id": "database:REVIEW_DB",
+      "title": "数据文件 REVIEW_DB",
+      "status": "info",
+      "detail": "首次使用时创建。",
+      "action": ""
+    },
+    {
+      "id": "model_load",
+      "title": "实际模型加载与样例推理",
+      "status": "ok",
+      "detail": "candidate · cpu；自编样例返回 2 个实体",
+      "action": ""
+    },
+    {
+      "id": "model_warnings",
+      "title": "模型运行库版本提醒",
+      "status": "warning",
+      "detail": "Trying to unpickle estimator DictVectorizer from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations\nTrying to unpickle estimator SGDClassifier from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "action": "模型和运行库版本不同可能影响结果；对照原模型环境后再选择固定版本，修复后重启。"
+    },
+    {
+      "id": "semantic_load",
+      "title": "实际语义模型加载",
+      "status": "ok",
+      "detail": "本地编码成功，维度 512",
+      "action": ""
+    }
+  ],
+  "counts": {
+    "ok": 23,
+    "warning": 1,
+    "error": 0,
+    "info": 3
+  },
+  "ready": true,
+  "startup_ready": true
+}

@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-04T15:20:20.553023+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "python": "3.12.14",
+  "browser": "Chromium 134.0.6998.35",
+  "viewport": [
+    1440,
+    1100
+  ],
+  "tabs": 7,
+  "events": 95,
+  "http_routes": {
+    "/": 200,
+    "/config": 200,
+    "/gradio_api/info": 200
+  },
+  "bootstrap_without_site_packages": true,
+  "actual_candidate_inference": true,
+  "actual_local_bge_encoding": true,
+  "diagnostic_api_and_export": true,
+  "browser_basic_check": true,
+  "browser_report_download": true,
+  "browser_missing_index_guidance": true,
+  "new_check_clears_old_download": true,
+  "secret_excluded": true,
+  "javascript_errors": [],
+  "windows_tested": false
+}

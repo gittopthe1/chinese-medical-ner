@@ -1,0 +1,7 @@
+{
+  "dataset": "evaluation/holdout_v1.json",
+  "sha256": "5148dc6fa563e6cce3dd71a62f042cd53b3b0359d5b3cfd9ba5906b739761975",
+  "frozen_at": "2026-11-03T07:26:51.792524+00:00",
+  "size": 30,
+  "rule": "freeze before implementation; run only after implementation; no tuning on this set; self-authored, not externally audited"
+}

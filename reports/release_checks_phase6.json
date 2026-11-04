@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-11-04T14:48:07.572260+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "python": "3.12.14",
+  "ui_tabs": 7,
+  "ui_events": 93,
+  "http_routes": {
+    "/": 200,
+    "/config": 200,
+    "/gradio_api/info": 200
+  },
+  "utf16_crlf_original_spans": [
+    [
+      1,
+      2
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "draft_save": true,
+  "stale_window_rejected": true,
+  "dirty_load_blocked": true,
+  "save_next_pending": true,
+  "originals_preserved": true,
+  "non_independent_export": true,
+  "backup_restore_with_clean_review": true,
+  "restore_reset_callback_clears_editor": true,
+  "fixtures": "Artificial demo records only; no real human review counted.",
+  "unit_tests": {
+    "passed": 92,
+    "total": 92,
+    "added": 20,
+    "log": "reports/release_tests_phase6.log"
+  },
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "gradio": "5.50.0",
+    "gradio_client": "1.14.0",
+    "scikit-learn": "1.8.0",
+    "filelock": "4.2.4",
+    "playwright": "1.51.0"
+  },
+  "source_sha256": {
+    "app/review_service.py": "20b040ca3381ddb9bfe4332d55cb801f2d2ac1ae2cde394a1fabe3b6468076b2",
+    "app/review_editor.py": "711be657ed4b30d41a586772bc8f4e5cb8f2f152e414232758c63b50effccd23",
+    "app/review_pages.py": "716ea77652d02d6cb8e429f9fafcc2b054186d8a407f789ee696c8dd7c837215",
+    "app/tool_pages.py": "9a9d4d8f9fa3c23f40167b75abcc96a894263ba59e8d0473501dc1013abc3bf2",
+    "app/backup_pages.py": "f67d7b40a3c0223c7ab047cbb9fa1bd06e6e53ecb0f4188f616a7348d65d046e",
+    "app/demo.py": "03b77b9e79788692c12d3db2e8262df5680fe47dc6b42db84c7c30f05a5b436c",
+    "tests/test_review_editor.py": "89d682c809b1039c0fe57f98063bb1e6b2857cb9badb201c864157e37675c8e8",
+    "scripts/check_review_api.py": "ac1a821144b91f150826008730ebde4b0bbd83927049034bb1c7ade7fd4e3089",
+    "scripts/check_review_browser.py": "5c1cc0064ff7d5aa2ff2bf6eb1218a5cd328f0a600d9720c26bdd34f83fc654b",
+    "requirements-test-ui.txt": "8d0f31bff2e1a7ca7eb86db6524c20e7f2b090272520838ab8694b100bf1689d",
+    "knowledge/usage_history.md": "5109cffcc3f1121951a937288b1375077c90eac12e20abea343b8500a135503f",
+    "knowledge/manifest.json": "58e93059ace14de8b7d7e96a58c8683393126488a9823cd13fe2e50b1f41f1e7",
+    "README.md": "7784b182086c8dccc9afb2bceb99ba82e3501f3066461262cc6822ab6b5d8692"
+  },
+  "baseline_model_and_production_requirements_unchanged": true,
+  "known_rag_regressions": {
+    "rag_operations_phase6": {
+      "passed": 22,
+      "total": 22
+    },
+    "rag_replay_v3_phase6": {
+      "passed": 16,
+      "total": 16
+    },
+    "rag_smoke_phase6": {
+      "passed": 16,
+      "total": 16
+    }
+  }
+}

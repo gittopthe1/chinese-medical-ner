@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-04T15:20:08.010147+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "python": "3.12.14",
+  "ui_tabs": 7,
+  "ui_events": 95,
+  "http_routes": {
+    "/": 200,
+    "/config": 200,
+    "/gradio_api/info": 200
+  },
+  "utf16_crlf_original_spans": [
+    [
+      1,
+      2
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "draft_save": true,
+  "stale_window_rejected": true,
+  "dirty_load_blocked": true,
+  "save_next_pending": true,
+  "originals_preserved": true,
+  "non_independent_export": true,
+  "backup_restore_with_clean_review": true,
+  "restore_reset_callback_clears_editor": true,
+  "fixtures": "Artificial demo records only; no real human review counted."
+}

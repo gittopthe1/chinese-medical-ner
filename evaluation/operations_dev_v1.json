@@ -1,0 +1,216 @@
+[
+  {
+    "id": "op-01",
+    "category": "会话保存故障",
+    "question": "回答已经出现但保存失败时如何处理？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "重试保存"
+    ]
+  },
+  {
+    "id": "op-02",
+    "category": "会话保存故障",
+    "question": "聊天回答保存不了，应该怎么办？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "重试保存"
+    ]
+  },
+  {
+    "id": "op-03",
+    "category": "会话保存故障",
+    "question": "数据库只读导致回答写入失败，如何处理？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "重试保存"
+    ]
+  },
+  {
+    "id": "op-04",
+    "category": "会话保存故障",
+    "question": "会话记录没存进去时怎么办？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "重试保存"
+    ]
+  },
+  {
+    "id": "op-05",
+    "category": "会话保存故障",
+    "question": "对话存不进数据库怎么办？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "重试保存"
+    ]
+  },
+  {
+    "id": "op-06",
+    "category": "页面关闭风险",
+    "question": "问答还没保存，关闭页面会怎样？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "可能丢失"
+    ]
+  },
+  {
+    "id": "op-07",
+    "category": "会话导出",
+    "question": "能不能导出会话？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "JSON"
+    ]
+  },
+  {
+    "id": "op-08",
+    "category": "会话导出",
+    "question": "我的会话可以另存为什么格式？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "JSON"
+    ]
+  },
+  {
+    "id": "op-09",
+    "category": "知识库故障",
+    "question": "知识库导入失败后原资料会怎样？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "保留原知识库"
+    ]
+  },
+  {
+    "id": "op-10",
+    "category": "知识库故障",
+    "question": "资料上传报错，原来的知识库会不会受到影响？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "保留原知识库"
+    ]
+  },
+  {
+    "id": "op-11",
+    "category": "知识库管理",
+    "question": "移除的内置资料怎么恢复？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "恢复"
+    ]
+  },
+  {
+    "id": "op-12",
+    "category": "批量取消",
+    "question": "批量任务取消后还剩什么结果？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "已完成"
+    ]
+  },
+  {
+    "id": "op-13",
+    "category": "批量取消",
+    "question": "批量识别中断后还能保留结果吗？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "已完成"
+    ]
+  },
+  {
+    "id": "op-14",
+    "category": "修订保存",
+    "question": "保存复核提案会改写参考标签吗？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "不会改写"
+    ]
+  },
+  {
+    "id": "op-15",
+    "category": "修订保存",
+    "question": "修订提案能修改原始预测吗？",
+    "expected_document_ids": [
+      "usage_history"
+    ],
+    "expected_all": [
+      "不会改写"
+    ]
+  },
+  {
+    "id": "op-16",
+    "category": "范围澄清",
+    "question": "保存失败怎么办？",
+    "should_refuse": true,
+    "expected_status": "needs_clarification"
+  },
+  {
+    "id": "op-17",
+    "category": "范围澄清",
+    "question": "问答和错误复核保存失败怎么办？",
+    "should_refuse": true,
+    "expected_status": "needs_clarification"
+  },
+  {
+    "id": "op-18",
+    "category": "缺少故障依据",
+    "question": "复核提案保存失败如何修复？",
+    "should_refuse": true,
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "id": "op-19",
+    "category": "缺少故障依据",
+    "question": "批量结果保存失败如何修复？",
+    "should_refuse": true,
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "id": "op-20",
+    "category": "缺少故障依据",
+    "question": "知识库导出失败应该点哪个重试按钮？",
+    "should_refuse": true,
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "id": "op-21",
+    "category": "缺少功能依据",
+    "question": "删除会话后能从云端恢复吗？",
+    "should_refuse": true,
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "id": "op-22",
+    "category": "缺少故障依据",
+    "question": "模型检查点保存失败该如何修复？",
+    "should_refuse": true,
+    "expected_status": "insufficient_evidence"
+  }
+]

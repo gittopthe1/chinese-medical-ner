@@ -1,0 +1,32 @@
+{
+  "unit_tests": {
+    "passed": 30,
+    "failed": 0
+  },
+  "development_rag": {
+    "original": "16/16",
+    "paraphrases": "13/13"
+  },
+  "holdout": {
+    "baseline_v10": "14/30",
+    "new_lexical": "27/30",
+    "new_hybrid": "27/30"
+  },
+  "actual_neural_inference": true,
+  "actual_gradio_http": 200,
+  "actual_fastapi_health_predict_rag_http": 200,
+  "actual_two_turn_storage_export_feedback": true,
+  "threshold_default_predictions_exact_rows": 5000,
+  "platform": {
+    "python": "3.12",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.57.6",
+    "gradio": "5.49.1"
+  },
+  "limitations": [
+    "Windows new launcher/page not executed here",
+    "browser screenshot check unavailable",
+    "holdout self-authored; not external medical QA",
+    "threshold split reuses validation used for epoch selection"
+  ]
+}

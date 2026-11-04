@@ -1,0 +1,44 @@
+{
+  "CMeEE_train.json": {
+    "samples": 15000,
+    "valid_samples": 15000,
+    "entity_counts": {
+      "pro": 6331,
+      "dis": 15843,
+      "sym": 12269,
+      "ite": 2581,
+      "bod": 17697,
+      "dru": 3930,
+      "mic": 1907,
+      "equ": 888,
+      "dep": 348
+    },
+    "overlapping_pairs": 3681,
+    "length_min": 4,
+    "length_median": 43,
+    "length_max": 4870,
+    "errors": [],
+    "training_windows": 15750
+  },
+  "CMeEE_dev.json": {
+    "samples": 5000,
+    "valid_samples": 5000,
+    "entity_counts": {
+      "bod": 5883,
+      "dis": 4935,
+      "sym": 4130,
+      "mic": 584,
+      "pro": 2057,
+      "ite": 923,
+      "dep": 110,
+      "dru": 1440,
+      "equ": 238
+    },
+    "overlapping_pairs": 1225,
+    "length_min": 6,
+    "length_median": 43,
+    "length_max": 2078,
+    "errors": [],
+    "training_windows": 5214
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "src/rag.py": "ca6ca7292969a35bd65809b7171e8ed339997105b902c693997b1bf3fe485af5",
+    "src/rag_index.py": "04b19fc0f306543e4e866a08a4875073494a6a9b8b3d2286db65687b5c5d606d",
+    "src/semantic.py": "0a8f0fee532d6282cc7ceef3331b1d20514f7fe06eb3d1b9ade8805eb6e64b02",
+    "src/conversation.py": "b7626ee8a375f46888f33f27f73dcd809119443e4bd217021e5a363beddba3f3",
+    "models/bge-small-zh-v1.5/provenance.json": "048e190dd83e56e63f31b84cb7c13d0ffb68df62ed52c11303eec957ccbf2db9",
+    "knowledge/experiment_results.md": "b693a566b9b8abb199343c34c036b030bfad77f3eb4814088f92708049d5436e",
+    "knowledge/metrics_reference.md": "e661aac7bf02c6bc1a6bbd073b657b1a12d6c11d05bc786ee688d2dcc7817e08",
+    "knowledge/cblue_official_task.md": "4f690e491bc36d4b006a163c9c046a824efd3e6f3f99d13a75e48600327c9e52",
+    "knowledge/project_overview.md": "25b55d67ae2402cef9b5b4d52c7e467689ed0b780678bfaf78a6472d519bf0fe",
+    "knowledge/usage_history.md": "88b1d0e0fa8aa1877c82d4687d6fa242ac5be65f6d5067c3d9c5348d01bb63cd"
+  },
+  "baseline_library_source_version": 10,
+  "selection": "development checks complete, holdout not evaluated yet"
+}

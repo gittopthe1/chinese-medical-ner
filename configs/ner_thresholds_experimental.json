@@ -1,0 +1,15 @@
+{
+  "thresholds": {
+    "dis": 0.0,
+    "sym": -0.5,
+    "dru": 0.0,
+    "equ": 0.0,
+    "pro": 0.0,
+    "bod": 0.0,
+    "ite": -1.0,
+    "mic": 0.0,
+    "dep": -2.0
+  },
+  "scope": "exploratory internal split of validation already used for epoch selection; not an independent test",
+  "units": "logit"
+}

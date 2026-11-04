@@ -1,0 +1,145 @@
+{
+  "scope": "exploratory routing on same 5000-record dev set; no new training",
+  "records": 5000,
+  "metrics": {
+    "candidate": {
+      "micro": {
+        "tp": 8642,
+        "gold": 20300,
+        "pred": 14873,
+        "precision": 0.5810529146776037,
+        "recall": 0.4257142857142857,
+        "f1": 0.49139965314303585
+      },
+      "dep": {
+        "tp": 56,
+        "gold": 110,
+        "pred": 99,
+        "precision": 0.5656565656565656,
+        "recall": 0.509090909090909,
+        "f1": 0.5358851674641149
+      },
+      "sym": {
+        "tp": 1064,
+        "gold": 4130,
+        "pred": 2286,
+        "precision": 0.4654418197725284,
+        "recall": 0.2576271186440678,
+        "f1": 0.33167082294264333
+      }
+    },
+    "neural": {
+      "micro": {
+        "tp": 12289,
+        "gold": 20300,
+        "pred": 19110,
+        "precision": 0.6430664573521716,
+        "recall": 0.6053694581280789,
+        "f1": 0.6236488200964222
+      },
+      "dep": {
+        "tp": 24,
+        "gold": 110,
+        "pred": 35,
+        "precision": 0.6857142857142857,
+        "recall": 0.21818181818181817,
+        "f1": 0.3310344827586207
+      },
+      "sym": {
+        "tp": 1285,
+        "gold": 4130,
+        "pred": 2031,
+        "precision": 0.6326932545544067,
+        "recall": 0.31113801452784506,
+        "f1": 0.4171400746632041
+      }
+    },
+    "candidate_dep_replaces_neural_dep": {
+      "micro": {
+        "tp": 12321,
+        "gold": 20300,
+        "pred": 19174,
+        "precision": 0.6425889224992177,
+        "recall": 0.6069458128078817,
+        "f1": 0.6242590059279526
+      },
+      "dep": {
+        "tp": 56,
+        "gold": 110,
+        "pred": 99,
+        "precision": 0.5656565656565656,
+        "recall": 0.509090909090909,
+        "f1": 0.5358851674641149
+      },
+      "sym": {
+        "tp": 1285,
+        "gold": 4130,
+        "pred": 2031,
+        "precision": 0.6326932545544067,
+        "recall": 0.31113801452784506,
+        "f1": 0.4171400746632041
+      }
+    },
+    "candidate_dep_added_to_neural": {
+      "micro": {
+        "tp": 12322,
+        "gold": 20300,
+        "pred": 19177,
+        "precision": 0.6425405433592324,
+        "recall": 0.6069950738916257,
+        "f1": 0.6242622286394609
+      },
+      "dep": {
+        "tp": 57,
+        "gold": 110,
+        "pred": 102,
+        "precision": 0.5588235294117647,
+        "recall": 0.5181818181818182,
+        "f1": 0.5377358490566038
+      },
+      "sym": {
+        "tp": 1285,
+        "gold": 4130,
+        "pred": 2031,
+        "precision": 0.6326932545544067,
+        "recall": 0.31113801452784506,
+        "f1": 0.4171400746632041
+      }
+    },
+    "candidate_sym_added_to_neural": {
+      "micro": {
+        "tp": 12664,
+        "gold": 20300,
+        "pred": 20474,
+        "precision": 0.618540588062909,
+        "recall": 0.6238423645320197,
+        "f1": 0.6211801638298915
+      },
+      "dep": {
+        "tp": 24,
+        "gold": 110,
+        "pred": 35,
+        "precision": 0.6857142857142857,
+        "recall": 0.21818181818181817,
+        "f1": 0.3310344827586207
+      },
+      "sym": {
+        "tp": 1660,
+        "gold": 4130,
+        "pred": 3395,
+        "precision": 0.4889543446244477,
+        "recall": 0.4019370460048426,
+        "f1": 0.4411960132890365
+      }
+    }
+  },
+  "model_load_warnings": [
+    "Trying to unpickle estimator DictVectorizer from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator SGDClassifier from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ],
+  "limitations": [
+    "the same dev split selected the best neural epoch",
+    "routing alternatives were compared on this same dev split",
+    "no independent test score and no deployment performance guarantee"
+  ]
+}

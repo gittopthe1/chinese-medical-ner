@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-04T15:24:13.877918+00:00",
+  "unit_tests": {
+    "passed": 115,
+    "total": 115,
+    "added": 23
+  },
+  "ui_tabs": 7,
+  "ui_events": 95,
+  "diagnostic_environment": {
+    "ok": 23,
+    "warning": 1,
+    "error": 0,
+    "info": 3
+  },
+  "actual_candidate_and_bge": true,
+  "known_rag_regressions": {
+    "rag_operations_phase7": {
+      "passed": 22,
+      "total": 22
+    },
+    "rag_replay_v3_phase7": {
+      "passed": 16,
+      "total": 16
+    },
+    "rag_smoke_phase7": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "ui_report": "environment_ui_phase7.json",
+  "launcher_report": "launcher_phase7.json",
+  "review_regression": "review_api_phase7.json",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "gradio": "5.50.0",
+    "scikit-learn": "1.8.0",
+    "filelock": "4.2.4",
+    "playwright": "1.51.0"
+  },
+  "baseline_models_and_production_requirements_unchanged": true,
+  "ner_and_retrieval_inference_code_unchanged": true,
+  "source_sha256": {
+    "README.md": "98db0dc188c2dbadb74e6e903065830404cd2270c806cc7b73a22bb517a39b86",
+    "src/diagnostics.py": "82e1193800bd455f7ba04223a4f254a6cdc3556455e946db9d888b696fb32fde",
+    "app/diagnostic_pages.py": "713ba17b795b3aa87a9b5c9417636ce0d9f98ea6e74c1e9aacc8dec9315006b4",
+    "app/demo.py": "3a08d7073ba304ca5104d01b69a053f25df75ec862efec6e184960381c2bff15",
+    "app/api.py": "2abb62d933001089efa6b075565c5b1949618037039b12c98a4edd1f5f121038",
+    "start_windows.ps1": "96fe45e89a1a960d76dbbfba65573b13c425bc1b3e26e8a1cfdd08681bdb4fa9",
+    "check_environment.bat": "be3a5fdb909aeeae21b4d5cd5ba9a06fa21ad4b3834b0d49d69c9d35934fe7cb",
+    "tests/test_diagnostics.py": "c14910ff9a82f5fe57632bf13582b98c504531d747524eb3a0bf1246bbda8d7b",
+    "scripts/check_environment_ui.py": "b306da680ad01e0386a96e753bbd38bdae3bfff29a638c4f9c675021cce8df24",
+    "scripts/check_windows_launcher.py": "d18994c07ae0c85b4fe8ab9a1ad5be63106cfccc3473d93e938749de5b809ddf",
+    "knowledge/usage_history.md": "8ed04d495b0f29650fca46f9565cd17516d41c32266d40ba0469a7a134bfe5a6",
+    "knowledge/usage_environment.md": "4e1e9a772358b0f233d4358040892c24bee314232401a66b881f485da2346510",
+    "knowledge/manifest.json": "597e19fbc49014743166595c68d63ea809ce82aba39cf8e0c609f4dcd8f4153d",
+    "reports/release_phase7.md": "ad175810e1a59728c934b783f5fc7e3f366d1e0b60f9498a8fd974006b8cecfc",
+    "reports/实验进展报告.md": "8c04a19fdd6c56903149f7fa82709a1d186a66396d77b9c6e35389ee98d66e35"
+  },
+  "windows_tested": false,
+  "independent_ner_evaluation_added": false,
+  "manual_real_review_completed": 0
+}

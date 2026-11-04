@@ -1,0 +1,131 @@
+{
+  "scope": "bundled project-documents functional check; not medical QA accuracy",
+  "questions": 13,
+  "positive": 8,
+  "negative": 5,
+  "retrieval_recall_at_k": 0.875,
+  "answer_exact_phrase_rate": 0.25,
+  "mrr": 0.8125,
+  "refusal_accuracy": 0.6,
+  "citation_format_accuracy": 1.0,
+  "exact_quote_grounding_rate": 1.0,
+  "rows": [
+    {
+      "question": "这套系统能抽取哪几种医学实体标签？",
+      "status": "answered",
+      "top_document": "project_overview",
+      "expected_document": "project_overview",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "question": "CMeEE 的 schema 总共分为几类？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": "cblue_official_task",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "开发集到底有多少个样本？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": "cblue_official_task",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "question": "官方给 CMeEE 用什么评测指标？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": "cblue_official_task",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "这个任务是关系抽取还是实体识别？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": "cblue_official_task",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "基础候选分类器的查全率是多少？",
+      "status": "answered",
+      "top_document": "experiment_results",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "最佳 MacBERT 是第几轮？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "神经网络在开发集上的微平均F1有多少？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": "experiment_results",
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "CBLUE 的官方测试集 Micro F1 是多少？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "项目在测试集上的准确率是多少？",
+      "status": "answered",
+      "top_document": "cblue_official_task",
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": false
+    },
+    {
+      "question": "这个系统支持医学影像的病灶分割吗？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "question": "数据库保存了多少名真实患者？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    },
+    {
+      "question": "我持续发烧应该吃多少药？",
+      "status": "insufficient_evidence",
+      "top_document": null,
+      "expected_document": null,
+      "citation_valid": true,
+      "quote_grounded": true,
+      "passed": true
+    }
+  ]
+}

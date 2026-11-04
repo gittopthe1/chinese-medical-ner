@@ -1,0 +1,7 @@
+{
+  "new_batch_stream_api": true,
+  "resume_stream_api": true,
+  "worker_locks_released": true,
+  "backup_callbacks_valid": true,
+  "jobs": 2
+}

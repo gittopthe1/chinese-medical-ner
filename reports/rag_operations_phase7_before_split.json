@@ -1,0 +1,320 @@
+{
+  "scope": "self-authored operation/failure development regression written during this fix; not independent or clinical QA",
+  "question_set": "operations_dev_v1.json",
+  "rubric_version": 3,
+  "questions_sha256": "22e93b8c8a7e5a165285b1e168000c76531dbb3a0889b13729802dd2c8756415",
+  "questions": 22,
+  "passed": 21,
+  "positive_answer_rate": 0.9333333333333333,
+  "refusal_rate": 1.0,
+  "retrieval_recall_at_3": 1.0,
+  "categories": {
+    "会话保存故障": {
+      "passed": 5,
+      "total": 5
+    },
+    "页面关闭风险": {
+      "passed": 1,
+      "total": 1
+    },
+    "会话导出": {
+      "passed": 2,
+      "total": 2
+    },
+    "知识库故障": {
+      "passed": 2,
+      "total": 2
+    },
+    "知识库管理": {
+      "passed": 1,
+      "total": 1
+    },
+    "批量取消": {
+      "passed": 1,
+      "total": 2
+    },
+    "修订保存": {
+      "passed": 2,
+      "total": 2
+    },
+    "范围澄清": {
+      "passed": 2,
+      "total": 2
+    },
+    "缺少故障依据": {
+      "passed": 4,
+      "total": 4
+    },
+    "缺少功能依据": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "duration_seconds": 3.0504643169997507,
+  "rows": [
+    {
+      "id": "op-01",
+      "category": "会话保存故障",
+      "question": "回答已经出现但保存失败时如何处理？",
+      "retrieval_question": "回答已经出现但保存失败时如何处理？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-02",
+      "category": "会话保存故障",
+      "question": "聊天回答保存不了，应该怎么办？",
+      "retrieval_question": "聊天回答保存不了，应该怎么办？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-03",
+      "category": "会话保存故障",
+      "question": "数据库只读导致回答写入失败，如何处理？",
+      "retrieval_question": "数据库只读导致回答写入失败，如何处理？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-04",
+      "category": "会话保存故障",
+      "question": "会话记录没存进去时怎么办？",
+      "retrieval_question": "会话记录没存进去时怎么办？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-05",
+      "category": "会话保存故障",
+      "question": "对话存不进数据库怎么办？",
+      "retrieval_question": "对话存不进数据库怎么办？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-06",
+      "category": "页面关闭风险",
+      "question": "问答还没保存，关闭页面会怎样？",
+      "retrieval_question": "问答还没保存，关闭页面会怎样？",
+      "status": "answered",
+      "answer": "数据库暂时无法写入时，已生成的回答留在当前页面，可点“重试保存”；页面关闭前尚未保存的内容可能丢失，因此需要先确认保存状态。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-07",
+      "category": "会话导出",
+      "question": "能不能导出会话？",
+      "retrieval_question": "能不能导出会话？",
+      "status": "answered",
+      "answer": "历史页可以按问题或回答搜索，给会话重命名和收藏，按页查看、删除会话，并将所选会话导出为 JSON 文件。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-08",
+      "category": "会话导出",
+      "question": "我的会话可以另存为什么格式？",
+      "retrieval_question": "我的会话可以另存为什么格式？",
+      "status": "answered",
+      "answer": "历史页可以按问题或回答搜索，给会话重命名和收藏，按页查看、删除会话，并将所选会话导出为 JSON 文件。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-09",
+      "category": "知识库故障",
+      "question": "知识库导入失败后原资料会怎样？",
+      "retrieval_question": "知识库导入失败后原资料会怎样？",
+      "status": "answered",
+      "answer": "导入失败时保留原知识库。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-10",
+      "category": "知识库故障",
+      "question": "资料上传报错，原来的知识库会不会受到影响？",
+      "retrieval_question": "资料上传报错，原来的知识库会不会受到影响？",
+      "status": "answered",
+      "answer": "导入失败时保留原知识库。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-11",
+      "category": "知识库管理",
+      "question": "移除的内置资料怎么恢复？",
+      "retrieval_question": "移除的内置资料怎么恢复？",
+      "status": "answered",
+      "answer": "知识库管理页可以预览并导入 TXT 或 Markdown 文档，填写标题、来源链接和版本后建立索引；内置资料移除后可以恢复。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-12",
+      "category": "批量取消",
+      "question": "批量任务取消后还剩什么结果？",
+      "retrieval_question": "批量任务取消后还剩什么结果？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": true,
+      "grounded": null,
+      "should_refuse": false,
+      "passed": false
+    },
+    {
+      "id": "op-13",
+      "category": "批量取消",
+      "question": "批量识别中断后还能保留结果吗？",
+      "retrieval_question": "批量识别中断后还能保留结果吗？",
+      "status": "answered",
+      "answer": "批量实体识别页支持 TXT 每行一条和带 text 列的 CSV，每批最多 200 条、每条最多 10000 字；完成后可导出 JSON 与 CSV，取消时保留已完成结果。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-14",
+      "category": "修订保存",
+      "question": "保存复核提案会改写参考标签吗？",
+      "retrieval_question": "保存复核提案会改写参考标签吗？",
+      "status": "answered",
+      "answer": "保存修订不会改写原始预测或参考标签，已复核提案可单独导出，不能用作独立测试集。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-15",
+      "category": "修订保存",
+      "question": "修订提案能修改原始预测吗？",
+      "retrieval_question": "修订提案能修改原始预测吗？",
+      "status": "answered",
+      "answer": "保存修订不会改写原始预测或参考标签，已复核提案可单独导出，不能用作独立测试集。 [1]",
+      "retrieval_hit": true,
+      "grounded": true,
+      "should_refuse": false,
+      "passed": true
+    },
+    {
+      "id": "op-16",
+      "category": "范围澄清",
+      "question": "保存失败怎么办？",
+      "retrieval_question": "保存失败怎么办？",
+      "status": "needs_clarification",
+      "answer": "请说明具体是哪项操作，例如问答历史保存、资料导入或复核提案保存。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "op-17",
+      "category": "范围澄清",
+      "question": "问答和错误复核保存失败怎么办？",
+      "retrieval_question": "问答和错误复核保存失败怎么办？",
+      "status": "needs_clarification",
+      "answer": "请说明具体是哪项操作，例如问答历史保存、资料导入或复核提案保存。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "op-18",
+      "category": "缺少故障依据",
+      "question": "复核提案保存失败如何修复？",
+      "retrieval_question": "复核提案保存失败如何修复？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "op-19",
+      "category": "缺少故障依据",
+      "question": "批量结果保存失败如何修复？",
+      "retrieval_question": "批量结果保存失败如何修复？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "op-20",
+      "category": "缺少故障依据",
+      "question": "知识库导出失败应该点哪个重试按钮？",
+      "retrieval_question": "知识库导出失败应该点哪个重试按钮？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "op-21",
+      "category": "缺少功能依据",
+      "question": "删除会话后能从云端恢复吗？",
+      "retrieval_question": "删除会话后能从云端恢复吗？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    },
+    {
+      "id": "op-22",
+      "category": "缺少故障依据",
+      "question": "模型检查点保存失败该如何修复？",
+      "retrieval_question": "模型检查点保存失败该如何修复？",
+      "status": "insufficient_evidence",
+      "answer": "这份资料里暂时没找到足够依据。你可以换个问法，或补充相关文档。",
+      "retrieval_hit": null,
+      "grounded": null,
+      "should_refuse": true,
+      "passed": true
+    }
+  ]
+}

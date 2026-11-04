@@ -1,0 +1,6 @@
+{
+  "sha256": "22e93b8c8a7e5a165285b1e168000c76531dbb3a0889b13729802dd2c8756415",
+  "scope": "self-authored operation/failure development regression written during this fix; not independent or clinical QA",
+  "independent": false,
+  "parent_known_failure": "v3-08"
+}
