@@ -2,20 +2,29 @@
 
 输入中文医学文本，输出九类实体的原文位置、实体类型与 JSON，并通过网页高亮展示。另提供本地文档 RAG 问答：导入资料、切分检索、显示来源证据，相关性不足时拒答。**学习研究项目，不用于临床诊断。**
 
-## GitHub Release 模型下载（v1.0.0）
+## 模型下载与本地部署（GitHub Release v1.0.0）
 
-已发布 [v1.0.0 - BGE Embedding Model](https://github.com/gittopthe1/chinese-medical-ner/releases/tag/v1.0.0)，其中提供本地知识库语义检索所需的 **BGE-small-zh-v1.5** 离线模型文件。
+本项目的源码与模型权重分开管理。已在 [v1.0.0 Release](https://github.com/gittopthe1/chinese-medical-ner/releases/tag/v1.0.0) 发布以下两个模型附件：
 
-- **模型附件：** [bge-small-zh-v1.5-release-v1.0.0.1.zip](https://github.com/gittopthe1/chinese-medical-ner/releases/download/v1.0.0/bge-small-zh-v1.5-release-v1.0.0.1.zip)（约 56 MB）
-- **放置位置：** 在项目根目录解压，ZIP 内已经包含 `models/bge-small-zh-v1.5/` 目录层级，请勿再额外套一层同名文件夹。
-- **验证：** 解压后检查 `models/bge-small-zh-v1.5/model.safetensors`、`config.json`、`tokenizer.json` 等文件是否存在；安装依赖后可运行 `python -m src.diagnostics` 查看环境状态。
-- **使用说明：** BGE 只负责 RAG 语义向量检索，**不等同于** MacBERT 医疗实体识别微调模型。若使用神经实体识别模式，仍须另行准备 `outputs/best/model.pt` 及配套模型文件；仅用候选分类器时，请按下文 `-Backend candidate` 的启动方式操作。
+| 模型 | 附件 | 用途 |
+|---|---|---|
+| MacBERT CMeEE 微调模型 | [CMeEE_neural_best.zip](https://github.com/gittopthe1/chinese-medical-ner/releases/download/v1.0.0/CMeEE_neural_best.zip)（约 385 MB） | 九类中文医疗实体识别的神经模型 |
+| BGE-small-zh-v1.5 | [bge-small-zh-v1.5-release-v1.0.0.1.zip](https://github.com/gittopthe1/chinese-medical-ner/releases/download/v1.0.0/bge-small-zh-v1.5-release-v1.0.0.1.zip)（约 56 MB） | 本地知识库 RAG 向量检索 |
 
-该 GitHub 仓库为**私有仓库**，模型下载链接只对已获授权的 GitHub 账号开放。请核对模型来源、许可证及再分发条件后再扩大共享范围。
+### 解压路径
+
+1. **MacBERT**：将 `CMeEE_neural_best.zip` 解压至项目根目录下的 `outputs/`，最终应存在 `outputs/best/model.pt`、`outputs/best/run.json`、`outputs/best/config.json` 以及 tokenizer 文件。ZIP 根目录中的 `evaluation.md` 与 `train.log` 是训练、评估资料，可保留。
+2. **BGE**：将 BGE 附件解压至项目根目录；ZIP 已带 `models/bge-small-zh-v1.5/` 层级，最终应存在 `models/bge-small-zh-v1.5/model.safetensors`、`config.json` 等文件。**不要重复嵌套目录**。
+3. 安装依赖：`pip install -r requirements.txt`。Windows 用户可使用 `启动项目.bat`；若模型自动发现失败，可通过 `start_windows.ps1 -ModelDir '实际的best目录'` 显式指定。
+4. 检查环境：`python -m src.diagnostics`；如需确认实际模型加载，再执行 `python -m src.diagnostics --probe`。
+
+**训练记录：** MacBERT 模型在 CMeEE 验证集上的严格实体级 Micro F1 为 **0.6236**，这不是官方测试集成绩或临床评价。
+
+**权限与用途：** 仓库是私有仓库，下载地址仅对有访问权限的 GitHub 账号可用。下载或进一步分发权重前，应检查底座模型与数据的许可条件。项目仅供学习研究，不用于临床诊断。
 
 ## 当前状态
 
-代码已包含数据检查、全量词典与候选分类基线、支持重叠实体的跨度模型、训练验证、无标签测试预测、FastAPI 接口、Gradio 演示及本地文档 RAG。MacBERT 跨度模型已在 Kaggle GPU 上完成 3 轮全量训练，最优第 2 轮的验证集 Micro F1 为 **0.6236**；该权重已在隔离环境完成 CPU 推理、接口与网页验收，使用者在 Windows Python 3.13.11 上也展示了旧版页面的运行截图。已对公开镜像的 3000 条无标签测试文本生成预测，并通过 CBLUE 官方格式检查；尚无平台测试分数。本轮新增知识库管理、批量识别、错误复核、自然指标回答和最终评测防泄漏流程，页面共七个标签，新增备份恢复、持久化批量任务管理、可视化实体复核和环境诊断。此前版本增加存储故障恢复、历史重命名/收藏/反馈/分页、混合检索、多轮指代、冻结题评测与分类阈值实验；保留原神经模型与科室融合实验设置。源码包附有候选分类模型、BGE 离线语义权重和知识索引；不含原始 CMeEE 数据、历史数据库或约 385 MB 的神经模型包。默认检索与原文摘录无需 API 密钥。
+代码已包含数据检查、全量词典与候选分类基线、支持重叠实体的跨度模型、训练验证、无标签测试预测、FastAPI 接口、Gradio 演示及本地文档 RAG。MacBERT 跨度模型已在 Kaggle GPU 上完成 3 轮全量训练，最优第 2 轮的验证集 Micro F1 为 **0.6236**；该权重已在隔离环境完成 CPU 推理、接口与网页验收，使用者在 Windows Python 3.13.11 上也展示了旧版页面的运行截图。已对公开镜像的 3000 条无标签测试文本生成预测，并通过 CBLUE 官方格式检查；尚无平台测试分数。本轮新增知识库管理、批量识别、错误复核、自然指标回答和最终评测防泄漏流程，页面共七个标签，新增备份恢复、持久化批量任务管理、可视化实体复核和环境诊断。此前版本增加存储故障恢复、历史重命名/收藏/反馈/分页、混合检索、多轮指代、冻结题评测与分类阈值实验；保留原神经模型与科室融合实验设置。源码仓库不包含大型模型权重、原始 CMeEE 数据或历史数据库；BGE 离线权重与约 385 MB 的神经模型包均已在 v1.0.0 Release 中单独提供。默认检索与原文摘录无需 API 密钥。
 
 ### Windows 用户更新与启动
 
@@ -29,7 +38,7 @@
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'D:\gpt机器学习\中文医疗文本实体识别项目源码\medical-entity-extraction\start_windows.ps1'
 ```
 
-若自动寻找不到神经模型，给脚本传 `-ModelDir '实际的best目录'`。新版源码包内已附 BGE 中文语义检索模型，网页提问时不联网下载模型，也不需要 API 密钥。原约 385 MB 的神经模型包继续复用。更新前已有问答记录的，可以先在停服后备份 `outputs/chat_history.sqlite3`；新版会迁移旧数据库字段并保留原问答。
+若自动寻找不到神经模型，给脚本传 `-ModelDir '实际的best目录'`。新版源码仓库不附带 BGE 权重或神经模型权重，请先从 v1.0.0 Release 下载并解压。准备好离线 BGE 模型后，网页检索无需联网下载模型，也不需要 API 密钥。更新前已有问答记录的，可以先在停服后备份 `outputs/chat_history.sqlite3`；新版会迁移旧数据库字段并保留原问答。
 
 ## 1 准备环境和数据
 
