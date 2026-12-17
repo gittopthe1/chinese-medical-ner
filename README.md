@@ -2,6 +2,21 @@
 
 输入中文医学文本，输出九类实体的原文位置、实体类型与 JSON，并通过网页高亮展示。另提供本地文档 RAG 问答：导入资料、切分检索、显示来源证据，相关性不足时拒答。**学习研究项目，不用于临床诊断。**
 
+## 指标速览
+
+| 指标（CMeEE 验证集，严格实体级） | Micro F1 |
+|---|---|
+| 词典匹配基线 | 0.3256 |
+| 候选分类基线 | 0.4914 |
+| **MacBERT 跨度模型（第 2/3 轮）** | **0.6236**（P 0.6431 / R 0.6054） |
+
+- 为什么用跨度模型：实体可重叠嵌套（如「呼吸肌麻痹」含「呼吸肌」），BIO 序列标注处理不了；本项目对每个位置独立预测九类起止表示再组合打分。
+- 提升可信度：与候选基线的 +0.1322 做了 2000 次配对 bootstrap，95% 区间 [0.1240, 0.1405]。
+- 没设为默认的实验：科室融合（+0.0006）、阈值校准——都在选模用过的同一验证集上探索，无独立验证，不进默认配置。
+- 口径：0.6236 是验证集成绩，不是官方测试集成绩；无平台分数。
+- 应用层：FastAPI 接口 + Gradio 七标签页（识别高亮 / RAG 问答 / 批量 / 错误复核 / 备份恢复 / 环境诊断），115 项自动检查。RAG 知识库为项目说明文档，验证的是检索与证据机制，不是医学问答准确率。
+- 权重不在源码仓库内，见下方 v1.0.0 Release 下载与解压路径。
+
 ## 模型下载与本地部署（GitHub Release v1.0.0）
 
 本项目的源码与模型权重分开管理。已在 [v1.0.0 Release](https://github.com/gittopthe1/chinese-medical-ner/releases/tag/v1.0.0) 发布以下两个模型附件：
@@ -20,7 +35,7 @@
 
 **训练记录：** MacBERT 模型在 CMeEE 验证集上的严格实体级 Micro F1 为 **0.6236**，这不是官方测试集成绩或临床评价。
 
-**权限与用途：** 仓库是私有仓库，下载地址仅对有访问权限的 GitHub 账号可用。下载或进一步分发权重前，应检查底座模型与数据的许可条件。项目仅供学习研究，不用于临床诊断。
+**权限与用途：** 仓库与 v1.0.0 Release 公开可下载。下载或进一步分发权重前，应检查底座模型与数据的许可条件。项目仅供学习研究，不用于临床诊断。
 
 ## 当前状态
 
@@ -35,7 +50,7 @@
 也可直接在 PowerShell 运行：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'D:\gpt机器学习\中文医疗文本实体识别项目源码\medical-entity-extraction\start_windows.ps1'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\start_windows.ps1'
 ```
 
 若自动寻找不到神经模型，给脚本传 `-ModelDir '实际的best目录'`。新版源码仓库不附带 BGE 权重或神经模型权重，请先从 v1.0.0 Release 下载并解压。准备好离线 BGE 模型后，网页检索无需联网下载模型，也不需要 API 密钥。更新前已有问答记录的，可以先在停服后备份 `outputs/chat_history.sqlite3`；新版会迁移旧数据库字段并保留原问答。
@@ -83,7 +98,7 @@ python -m src.dictionary_baseline
 python -m src.candidate_baseline
 ```
 
-结果写入 `reports/dictionary_baseline.json` 和 `reports/candidate_baseline.json`，后者也保存 `outputs/candidate_baseline.joblib`。实测严格实体级 Micro F1 分别为 **0.3256** 和 **0.4914**。这两个指标均为验证集结果，且候选分类器的召回受训练词典覆盖率限制。当前源码包附带候选分类模型，可直接启动演示；这是机器学习基线，不是神经网络微调结果。
+结果写入 `reports/dictionary_baseline.json` 和 `reports/candidate_baseline.json`，后者也保存 `outputs/candidate_baseline.joblib`。实测严格实体级 Micro F1 分别为 **0.3256** 和 **0.4914**。这两个指标均为验证集结果，且候选分类器的召回受训练词典覆盖率限制。候选分类模型不在源码仓库内（`outputs/` 已 gitignore），需按上方命令在本地生成后才能启动演示；这是机器学习基线，不是神经网络微调结果。
 
 ## 4 神经网络训练和验证
 
@@ -142,7 +157,7 @@ python format_checker_CMeEE.py CMeEE_test_raw.json CMeEE_test.json
 python -m app.demo
 ```
 
-终端显示本地访问地址。页面上方显示当前加载的模型类型、设备、知识文档及片段数；页面同时展示实体高亮和 JSON，渐变区域代表文本位置被多个实体覆盖。默认使用包内候选分类模型；若已完成神经网络训练，可设置 `MODEL_BACKEND=neural` 和 `MODEL_DIR=outputs/best`。接口按需启动：
+终端显示本地访问地址。页面上方显示当前加载的模型类型、设备、知识文档及片段数；页面同时展示实体高亮和 JSON，渐变区域代表文本位置被多个实体覆盖。默认使用本地生成的候选分类模型（`outputs/candidate_baseline.joblib`，不在源码仓库内）；若已完成神经网络训练，可设置 `MODEL_BACKEND=neural` 和 `MODEL_DIR=outputs/best`。接口按需启动：
 
 ```bash
 uvicorn app.api:app --host 127.0.0.1 --port 8000
@@ -159,7 +174,7 @@ $env:MODEL_DIR = "outputs/best"
 python -m app.demo
 ```
 
-以上为 Windows PowerShell 命令；当前源码包默认仍加载已附带的候选分类模型。最优权重已在本次隔离环境的 CPU 上完成两段演示文本、FastAPI 与 Gradio 的功能验收，详见 `reports/neural_local_acceptance.md`。
+以上为 Windows PowerShell 命令；当前源码默认仍加载本地生成的候选分类模型（不在源码仓库内，生成命令见第 3 节）。最优权重已在本次隔离环境的 CPU 上完成两段演示文本、FastAPI 与 Gradio 的功能验收，详见 `reports/neural_local_acceptance.md`。
 
 要在自己的电脑记录可复查的模型加载和单条推理延迟，解压最优权重后运行：
 
@@ -216,7 +231,7 @@ python -m src.evaluate_rag --questions knowledge/eval_paraphrases.json --output 
 
 ### 7.2 离线混合检索与留出检查
 
-`models/bge-small-zh-v1.5/` 附有 BAAI 的中文 BGE small v1.5 权重、上游模型说明、固定版本与 SHA-256。编码使用 Transformers、CLS 表示和 L2 归一化；查询加入上游建议的检索前缀。运行时只读本地权重。字符 TF-IDF 与向量相似度混合选候选，再依据指标、对象与原文句子重排证据；这一步没有训练新语言模型，也没有使用交叉编码器。
+从 v1.0.0 Release 下载并解压后，`models/bge-small-zh-v1.5/` 含 BAAI 的中文 BGE small v1.5 权重（不在源码仓库内，`models/` 已 gitignore）、上游模型说明、固定版本与 SHA-256。编码使用 Transformers、CLS 表示和 L2 归一化；查询加入上游建议的检索前缀。运行时只读本地权重。字符 TF-IDF 与向量相似度混合选候选，再依据指标、对象与原文句子重排证据；这一步没有训练新语言模型，也没有使用交叉编码器。
 
 默认 `RAG_RETRIEVAL=auto` 在模型和向量索引齐全时使用混合检索；`lexical` 强制字符检索，`hybrid` 要求语义资源齐全。状态栏显示实际模式。替换语义模型或知识文档后须重新索引。需要从上游重新取得相同模型时，显式运行 `python -m src.prepare_semantic`；这条准备命令需要联网。
 
@@ -245,7 +260,7 @@ POST /rag/query
 
 可选本地模型生成模式：先在你自己的电脑安装并启动 Ollama，执行 `ollama pull qwen3:0.6b` 下载模型；如果 Ollama 服务未自动启动，再运行 `ollama serve`。设置 `OLLAMA_MODEL` 可替换模型（默认 `qwen3:0.6b`），请求时使用 `"mode":"ollama"`。程序只把检索到的片段发送到本机 `/api/generate`；本地模型未运行或引用编号不合法时回退到原文摘录。生成文本仅作为待核查草稿，展示的引用编号不能自动证明每句话准确。个人诊断或用药请求会拒答。
 
-如果已经修改了示例文档，压缩包中附带的索引会过期；重新运行 `python -m src.rag_index` 即可。
+如果已经修改了示例文档，本地已生成的索引会过期；重新运行 `python -m src.rag_index` 即可。
 
 ## 项目代码结构
 
@@ -401,7 +416,7 @@ python -m scripts.check_review_browser
 
 基础检查不会把“模型文件存在”当成“已成功加载”。勾选“验证模型加载并运行自编样例”后，会在独立进程中实际加载实体模型、运行样例，并加载当前启用的 BGE 编码器；每个进程最多 45 秒。诊断只使用本机文件，列出路径和版本，不包含问答或资料原文。包版本变化后需要重启项目；在报告里看到版本差异时，应对照原模型环境再决定固定版本。
 
-页面无法启动时，在项目目录双击 **check_environment.bat**。它优先使用已有 `.venv`；若没有项目环境，会检查已安装的系统 Python，输出依赖缺失清单，**不安装依赖，也不重建索引**。默认检查原神经模型，与常规启动方式一致。没有神经权重、只使用包内候选模型时，可在 PowerShell 运行：
+页面无法启动时，在项目目录双击 **check_environment.bat**。它优先使用已有 `.venv`；若没有项目环境，会检查已安装的系统 Python，输出依赖缺失清单，**不安装依赖，也不重建索引**。默认检查原神经模型，与常规启动方式一致。没有神经权重、只使用本地生成的候选模型时，可在 PowerShell 运行：
 
 ```powershell
 .\check_environment.bat -Backend candidate
