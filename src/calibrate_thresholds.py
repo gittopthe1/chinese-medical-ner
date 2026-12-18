@@ -1,15 +1,15 @@
 """Exploratory class logit thresholds; original dev set was used for epoch choice."""
 import argparse
-from collections import Counter
 import gzip
-from hashlib import sha256
 import json
-from pathlib import Path
 import time
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 
-from .data import TYPES,load_records,validate_record
+from .data import TYPES, load_records, validate_record
 
 GRID=(-2.,-1.5,-1.,-.5,0.,.5,1.,1.5,2.)
 
@@ -73,10 +73,11 @@ def summarize(records,scored,grid=GRID,seed=20261103,counts_path=None):
 
 def collect(records,model_dir,batch_size,threads):
     import torch
-    from transformers import AutoTokenizer
     from torch.utils.data import DataLoader
+    from transformers import AutoTokenizer
+
     from .model import load_model
-    from .pipeline import encode_records,collate
+    from .pipeline import collate, encode_records
     torch.set_num_threads(threads)
     config=json.loads((model_dir/"run.json").read_text(encoding="utf-8"))
     tokenizer=AutoTokenizer.from_pretrained(model_dir,local_files_only=True,use_fast=True)

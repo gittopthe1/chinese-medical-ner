@@ -22,7 +22,6 @@ from .data import windows
 from .model import load_model
 from .pipeline import predict_text
 
-
 SYNTHETIC_SENTENCE = "患者出现持续咳嗽和发热，随后接受胸部X线检查。"
 
 
@@ -84,6 +83,7 @@ def main():
         torch.set_num_threads(args.cpu_threads)
     config = json.loads((Path(args.model_dir) / "run.json").read_text(encoding="utf-8"))
     params = (config["max_length"], config["window_size"], config["overlap"])
+    tokenization_mode = config.get("tokenization_mode", "char")
 
     load_started = time.perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(args.model_dir, local_files_only=True, use_fast=True)
@@ -95,7 +95,7 @@ def main():
     cases = {"short": SYNTHETIC_SENTENCE, "long": SYNTHETIC_SENTENCE * 16}
 
     def infer(text):
-        return predict_text(model, tokenizer, text, device, *params)
+        return predict_text(model, tokenizer, text, device, *params, tokenization_mode=tokenization_mode)
 
     baseline = {}
     for label, sentence in cases.items():

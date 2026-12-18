@@ -1,13 +1,16 @@
 """Freeze a genuinely new labelled set, verify provenance hashes, evaluate once."""
 import argparse
-from datetime import datetime,timezone
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import unicodedata
+from datetime import UTC, datetime
+from hashlib import sha256
+from pathlib import Path
+
 from filelock import FileLock
-from .data import load_records,validate_record
+
+from .data import load_records, validate_record
+
 
 def digest(path):
     h=sha256()
@@ -41,7 +44,7 @@ def freeze(final_path,used_paths,model_dir,manifest_path,source_url,annotation_n
     if threshold:
         data=json.loads(Path(threshold['path']).read_text(encoding='utf-8'))
         if data.get('units')!='logit' or not isinstance(data.get('thresholds'),dict):raise ValueError('阈值须为 logit 配置')
-    manifest={'format':'cmeee-final-freeze-v1','created_at':datetime.now(timezone.utc).isoformat(),
+    manifest={'format':'cmeee-final-freeze-v1','created_at':datetime.now(UTC).isoformat(),
         'final':stamp(final_path),'used':[stamp(f) for f in used],'model_dir':str(model),'model_assets':assets,'thresholds':threshold,
         'source':str(source_url),'annotation_note':str(annotation_note),'records':len(records),'entities':entities,
         'independence_status':'no normalized-text overlap with supplied used sets; provenance requires human verification',
@@ -62,9 +65,10 @@ def evaluate(manifest_path,output):
         verify(manifest)
         import torch
         from transformers import AutoTokenizer
-        from .model import load_model
-        from .pipeline import encode_records,merge_predictions
+
         from .metrics import score
+        from .model import load_model
+        from .pipeline import encode_records, merge_predictions
         records=load_records(manifest['final']['path']);model_dir=manifest['model_dir']
         settings=json.loads(Path(model_dir,'run.json').read_text(encoding='utf-8'))
         tokenizer=AutoTokenizer.from_pretrained(model_dir,local_files_only=True,use_fast=True)
@@ -76,7 +80,7 @@ def evaluate(manifest_path,output):
             block=records[base:base+64]
             prepared=encode_records(block,tokenizer,settings.get('max_length',256),settings.get('window_size',180),settings.get('overlap',112))
             predictions.extend(merge_predictions(model,prepared,block,4,device,threshold))
-        report={'format':'cmeee-final-report-v1','evaluated_at':datetime.now(timezone.utc).isoformat(),
+        report={'format':'cmeee-final-report-v1','evaluated_at':datetime.now(UTC).isoformat(),
                 'freeze_sha256':digest(manifest_path),'scope':manifest['independence_status'],
                 'metrics':score([validate_record(r) for r in records],predictions),'records':len(records)}
         verify(manifest)

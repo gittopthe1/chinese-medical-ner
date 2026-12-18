@@ -1,6 +1,6 @@
 """Explicit, pinned download to reproduce the bundled offline BGE encoder."""
-from hashlib import sha256
 import json
+from hashlib import sha256
 from pathlib import Path
 
 REPO="BAAI/bge-small-zh-v1.5"

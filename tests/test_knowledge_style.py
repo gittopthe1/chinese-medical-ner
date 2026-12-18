@@ -1,12 +1,14 @@
 import json
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
+
 from app.knowledge import KnowledgeManager
-from src.rag_index import build_index,read_sources
-from src.rag import answer,load_index
-from src.response_style import compose,grounded_answer
+from src.rag import answer, load_index
+from src.rag_index import build_index, read_sources
+from src.response_style import compose, grounded_answer
+
 
 class KnowledgeStyleTests(unittest.TestCase):
     def fixture(self,root):

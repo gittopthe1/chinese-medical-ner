@@ -1,15 +1,22 @@
-from concurrent.futures import ThreadPoolExecutor
 import os
-from pathlib import Path
 import sqlite3
-from tempfile import TemporaryDirectory
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from uuid import uuid4
 
-from app.chat_service import respond,persist_pending
-from app.history import (save_turn,get_conversation,list_conversations,
-                         rename_conversation,set_favorite,set_feedback)
+from app.chat_service import persist_pending, respond
+from app.history import (
+    get_conversation,
+    list_conversations,
+    rename_conversation,
+    save_turn,
+    set_favorite,
+    set_feedback,
+)
 from src.conversation import resolve_question
 
 
@@ -62,7 +69,7 @@ class RecoveryTests(unittest.TestCase):
 
     def test_existing_v1_database_migrates_without_losing_turn(self):
         path=os.environ['CHAT_HISTORY_DB'];cid=str(uuid4())
-        with sqlite3.connect(path) as conn:
+        with closing(sqlite3.connect(path)) as conn, conn:
             conn.execute('CREATE TABLE conversations(id TEXT PRIMARY KEY,title TEXT,created_at TEXT,updated_at TEXT)')
             conn.execute('''CREATE TABLE turns(id INTEGER PRIMARY KEY,conversation_id TEXT,
                 question TEXT,answer TEXT,status TEXT,mode_requested TEXT,mode_used TEXT,

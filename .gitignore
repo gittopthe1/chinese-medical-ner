@@ -5,6 +5,9 @@ __pycache__/
 *.pyc
 .venv/
 models/
+.omc/
+.pytest_cache/
+.ruff_cache/
 
 
 knowledge/uploads/

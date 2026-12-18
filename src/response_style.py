@@ -1,5 +1,6 @@
 """Deterministic wording; each rewritten claim is checked against an exact quote."""
 import re
+
 PATTERNS={'F1':r'F\s*1','Recall':r'Recall|召回率?|查全率','Precision':r'Precision|精确率|查准率','Accuracy':r'Accuracy|准确率'}
 
 def compose(question,quote):

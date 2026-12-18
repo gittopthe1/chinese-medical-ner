@@ -36,7 +36,7 @@ def _counts(gold, predictions):
     all_rows = np.zeros((len(gold), 3), dtype=np.int64)
     typed_rows = np.zeros((len(gold), len(TYPES), 3), dtype=np.int64)
     type_index = {kind: i for i, kind in enumerate(TYPES)}
-    for row, (g, p) in enumerate(zip(gold, predictions)):
+    for row, (g, p) in enumerate(zip(gold, predictions, strict=True)):
         matched = g & p
         all_rows[row] = (len(matched), len(p), len(g))
         for label, col in ((matched, 0), (p, 1), (g, 2)):
@@ -85,7 +85,7 @@ def _candidate_predictions(records, model_path):
     )
     candidates = [predict(trie, record["text"]) for record in records]
     features = [feature(record["text"], entity, counts)
-                for record, row in zip(records, candidates) for entity in row]
+                for record, row in zip(records, candidates, strict=True) for entity in row]
     matrix = vectorizer.transform(features)
     matrix.indices = matrix.indices.astype(np.int32)
     matrix.indptr = matrix.indptr.astype(np.int32)
@@ -93,7 +93,7 @@ def _candidate_predictions(records, model_path):
     results, offset = [], 0
     for row in candidates:
         results.append(set(entity for entity, probability in
-                           zip(row, probabilities[offset:offset + len(row)])
+                           zip(row, probabilities[offset:offset + len(row)], strict=True)
                            if probability >= 0.5))
         offset += len(row)
     if offset != len(features):
@@ -106,7 +106,7 @@ def _neural_predictions(records, path):
     if len(saved) != len(records):
         raise ValueError("神经验证预测条数与原始验证集不一致")
     results = []
-    for row, (source, prediction) in enumerate(zip(records, saved)):
+    for row, (source, prediction) in enumerate(zip(records, saved, strict=True)):
         if source["text"] != prediction.get("text"):
             raise ValueError(f"神经预测第 {row} 条原文或顺序不一致")
         results.append(set(validate_record(prediction)))
@@ -125,7 +125,7 @@ def _groups(records, gold, candidate, neural, train):
                 known.add((kind, entity["entity"]))
     counters = {name: {"gold": 0, "candidate_tp": 0, "neural_tp": 0}
                 for name in ("seen_surface", "unseen_surface", "overlap_gold", "nonoverlap_gold")}
-    for record, g, c, n in zip(records, gold, candidate, neural):
+    for record, g, c, n in zip(records, gold, candidate, neural, strict=True):
         for kind, a, b in g:
             is_seen = (kind, record["text"][a:b + 1]) in known
             is_overlap = any(a <= end and start <= b for other, start, end in g
@@ -160,7 +160,7 @@ def _gold_outcomes(gold, candidate, neural):
               for kind in TYPES}
     total = {key: 0 for key in ("both_correct", "candidate_only",
                                 "neural_only", "neither_correct")}
-    for row_gold, row_candidate, row_neural in zip(gold, candidate, neural):
+    for row_gold, row_candidate, row_neural in zip(gold, candidate, neural, strict=True):
         for entity in row_gold:
             a, b = entity in row_candidate, entity in row_neural
             key = "both_correct" if a and b else "candidate_only" if a else (

@@ -2,7 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from .data import load_records, validate_record, TYPES
+
+from .data import TYPES, load_records, validate_record
 from .metrics import score
 
 
@@ -18,7 +19,7 @@ def main():
     predicted = load_records(model_dir / "dev_predictions.json")
     if len(actual) != len(predicted):
         raise ValueError("预测结果与验证集长度不一致")
-    if any(a["text"] != p["text"] for a, p in zip(actual, predicted)):
+    if any(a["text"] != p["text"] for a, p in zip(actual, predicted, strict=True)):
         raise ValueError("预测文本与验证集顺序不一致")
     gold = [validate_record(x) for x in actual]
     pred = [validate_record(x) for x in predicted]
@@ -42,7 +43,7 @@ def main():
     lines += ["", "## 待人工复核的错误案例", "",
               "以下为程序抽样的错误记录；分类和原因需要人工检查。", ""]
     count = 0
-    for index, (record, gs, ps) in enumerate(zip(actual, gold, pred)):
+    for index, (record, gs, ps) in enumerate(zip(actual, gold, pred, strict=True)):
         if set(gs) == set(ps):
             continue
         lines += [

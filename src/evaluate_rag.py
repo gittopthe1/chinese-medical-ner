@@ -5,8 +5,8 @@ benchmark. An extractive quote in a source does not guarantee a complete answer.
 """
 import argparse
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
 from .rag import answer, load_index
 from .rag_index import read_sources
@@ -44,8 +44,6 @@ def evaluate(index, source_dir, checks, top_k=3):
             top = sources[0]
             markers = re.findall(r"\[(\d+)\]", result["answer"])
             citation_valid = bool(markers) and set(markers) == {str(top["rank"])}
-            start, end = top.get("evidence_char_start"), top.get("evidence_char_end")
-            doc = contents.get(top["document_id"], "")
             quote_grounded = grounded_answer(result, contents)
             citations += citation_valid
             grounded += quote_grounded

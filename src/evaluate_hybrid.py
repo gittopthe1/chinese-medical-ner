@@ -18,12 +18,16 @@ def evaluate(dev, candidate, neural):
     gold = [set(validate_record(row)) for row in dev]
     replacement = [
         {span for span in n if span[0] != "dep"} | {span for span in c if span[0] == "dep"}
-        for c, n in zip(candidate, neural)
+        for c, n in zip(candidate, neural, strict=True)
     ]
-    union = [n | {span for span in c if span[0] == "dep"}
-             for c, n in zip(candidate, neural)]
-    symptom_union = [n | {span for span in c if span[0] == "sym"}
-                     for c, n in zip(candidate, neural)]
+    union = [
+        n | {span for span in c if span[0] == "dep"}
+        for c, n in zip(candidate, neural, strict=True)
+    ]
+    symptom_union = [
+        n | {span for span in c if span[0] == "sym"}
+        for c, n in zip(candidate, neural, strict=True)
+    ]
     return {
         key: score(gold, rows)
         for key, rows in (

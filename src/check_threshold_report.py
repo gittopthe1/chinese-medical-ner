@@ -1,7 +1,9 @@
 """Recompute selection and aggregate metrics from bundled anonymous count arrays."""
 import json
 from pathlib import Path
+
 import numpy as np
+
 from .calibrate_thresholds import metric
 
 

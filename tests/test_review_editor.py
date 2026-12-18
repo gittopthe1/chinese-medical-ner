@@ -1,12 +1,14 @@
 import json
 import math
 import os
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
+
 from app import review_editor as edit
 from app.review_service import ReviewStore
+
 
 def ent(text,kind='sym',a=0):
     return {'text':text,'type':kind,'start':a,'end':a+len(text)-1}

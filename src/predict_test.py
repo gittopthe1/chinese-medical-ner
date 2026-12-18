@@ -35,7 +35,7 @@ def build_submission(records, predictions):
             {"start_idx": start, "end_idx": end, "type": kind}
             for kind, start, end in spans
         ]}
-        for record, spans in zip(records, predictions)
+        for record, spans in zip(records, predictions, strict=True)
     ]
 
 
@@ -47,7 +47,7 @@ The official checker checks required fields/types and text membership. This
     """
     if len(records) != len(submission):
         raise ValueError(f"记录数不一致：测试 {len(records)}，预测 {len(submission)}")
-    for row, (source, prediction) in enumerate(zip(records, submission)):
+    for row, (source, prediction) in enumerate(zip(records, submission, strict=True)):
         if not isinstance(prediction, dict) or prediction.get("text") != source["text"]:
             raise ValueError(f"第 {row} 条原文或顺序不一致")
         entities = prediction.get("entities")
@@ -69,14 +69,24 @@ The official checker checks required fields/types and text membership. This
 
 
 def predict_chunk(model, tokenizer, records, batch_size, device, max_length, size, overlap,
-                  dynamic_padding=True):
+                  dynamic_padding=True, tokenization_mode="char"):
     """Group by padded token length while restoring the input row order."""
+    from .pipeline import pretokenize_medical_text
+
     groups = {}
     for index, record in enumerate(records):
         if dynamic_padding:
-            needed = max(len(tokenizer(list(chunk), is_split_into_words=True,
-                                       add_special_tokens=True, truncation=False)["input_ids"])
-                         for _, chunk in windows(record["text"], size, overlap))
+            needed = max(
+                len(
+                    tokenizer(
+                        pretokenize_medical_text(chunk, mode=tokenization_mode)[0],
+                        is_split_into_words=True,
+                        add_special_tokens=True,
+                        truncation=False,
+                    )["input_ids"]
+                )
+                for _, chunk in windows(record["text"], size, overlap)
+            )
             if needed > max_length:
                 raise ValueError(f"第 {index} 条超过训练时最大长度 {max_length}，请缩小窗口")
             length = min(max_length, ((needed + 15) // 16) * 16)
@@ -86,9 +96,16 @@ def predict_chunk(model, tokenizer, records, batch_size, device, max_length, siz
     predictions = [None] * len(records)
     for length, group in sorted(groups.items()):
         model_inputs = [{"text": item["text"], "entities": []} for _, item in group]
-        prepared = encode_records(model_inputs, tokenizer, length, size, overlap)
+        prepared = encode_records(
+            model_inputs,
+            tokenizer,
+            length,
+            size,
+            overlap,
+            tokenization_mode=tokenization_mode,
+        )
         spans = merge_predictions(model, prepared, model_inputs, batch_size, device)
-        for (index, _), result in zip(group, spans):
+        for (index, _), result in zip(group, spans, strict=True):
             predictions[index] = result
     return predictions
 
@@ -120,6 +137,7 @@ def main():
     max_length = config["max_length"]
     size = config["window_size"]
     overlap = config["overlap"]
+    tokenization_mode = config.get("tokenization_mode", "char")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA 不可用，请使用 --device cpu")
     device = torch.device("cuda" if args.device == "cuda" or (args.device == "auto" and torch.cuda.is_available()) else "cpu")
@@ -135,7 +153,8 @@ def main():
         batch = records[base:base + args.chunk_size]
         # Empty labels construct input windows only; no test F1 is calculated.
         predictions.extend(predict_chunk(model, tokenizer, batch, args.batch_size, device,
-                                         max_length, size, overlap, not args.fixed_padding))
+                                         max_length, size, overlap, not args.fixed_padding,
+                                         tokenization_mode=tokenization_mode))
         print(f"测试预测 {min(base + len(batch), len(records))}/{len(records)}，耗时 {time.monotonic()-started:.1f}s", flush=True)
 
     submission = build_submission(records, predictions)

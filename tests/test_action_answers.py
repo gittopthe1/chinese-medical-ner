@@ -1,12 +1,14 @@
 import json
 import os
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
-from src.rag import answer,load_index
-from src.rag_index import build_index,read_sources
+
+from src.rag import answer, load_index
+from src.rag_index import build_index, read_sources
 from src.response_style import grounded_answer
+
 
 class ActionAnswerTests(unittest.TestCase):
     def setUp(self):

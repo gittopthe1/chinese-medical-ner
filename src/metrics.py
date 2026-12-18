@@ -1,5 +1,6 @@
 """Exact match: category and inclusive character boundaries must all match."""
 from collections import Counter
+
 from .data import TYPES
 
 
@@ -7,7 +8,7 @@ def score(gold_batches, predicted_batches):
     if len(gold_batches) != len(predicted_batches):
         raise ValueError("真实与预测样本数不一致")
     tp, gold_n, pred_n = Counter(), Counter(), Counter()
-    for gold, pred in zip(gold_batches, predicted_batches):
+    for gold, pred in zip(gold_batches, predicted_batches, strict=True):
         gs, ps = set(gold), set(pred)
         for label, _, _ in gs:
             gold_n[label] += 1

@@ -1,13 +1,15 @@
 """Full-data candidate filtering baseline with sparse contextual features."""
 import argparse
-from collections import Counter, defaultdict
 import json
 import math
+from collections import Counter
 from pathlib import Path
+
 import joblib
 import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import SGDClassifier
+
 from .data import load_records, validate_record
 from .dictionary_baseline import build_lexicon, predict
 from .metrics import score
@@ -65,7 +67,7 @@ def main():
     dev_candidates = [predict(trie, r["text"]) for r in dev]
     dev_features = [
         feature(record["text"], candidate, counts)
-        for record, candidates in zip(dev, dev_candidates)
+        for record, candidates in zip(dev, dev_candidates, strict=True)
         for candidate in candidates
     ]
     x_dev = vectorizer.transform(dev_features)
@@ -76,7 +78,7 @@ def main():
     predicted = []
     for candidates in dev_candidates:
         selected = [candidate for candidate, probability in
-                    zip(candidates, probabilities[offset:offset + len(candidates)])
+                    zip(candidates, probabilities[offset:offset + len(candidates)], strict=True)
                     if probability >= 0.5]
         predicted.append(selected)
         offset += len(candidates)

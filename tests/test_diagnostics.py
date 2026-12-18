@@ -1,4 +1,5 @@
 import builtins
+from contextlib import closing
 from importlib import metadata
 import json
 import os
@@ -115,7 +116,10 @@ class DiagnosticTests(unittest.TestCase):
         report=self.report();self.assertEqual(self.row(report,'storage:BACKUP_DIR')['status'],'error')
     def test_healthy_sqlite_is_read_without_changing_content(self):
         path=self.root/'outputs/review.sqlite3'
-        with sqlite3.connect(path) as db:db.execute('CREATE TABLE review_tasks(id TEXT)');db.execute("INSERT INTO review_tasks VALUES('fixture')")
+        with closing(sqlite3.connect(path)) as db:
+            db.execute('CREATE TABLE review_tasks(id TEXT)')
+            db.execute("INSERT INTO review_tasks VALUES('fixture')")
+            db.commit()
         before=path.read_bytes();report=self.report()
         self.assertEqual(self.row(report,'database:REVIEW_DB')['status'],'ok');self.assertEqual(path.read_bytes(),before)
         self.assertNotIn('fixture',json.dumps(report))
@@ -123,11 +127,15 @@ class DiagnosticTests(unittest.TestCase):
         path=self.root/'outputs/review.sqlite3';path.write_bytes(b'not sqlite')
         report=self.report();self.assertEqual(self.row(report,'database:REVIEW_DB')['status'],'error');self.assertTrue(report['startup_ready'])
         path.unlink()
-        with sqlite3.connect(path) as db:db.execute('CREATE TABLE unrelated(id TEXT)')
+        with closing(sqlite3.connect(path)) as db:
+            db.execute('CREATE TABLE unrelated(id TEXT)')
+            db.commit()
         self.assertEqual(self.row(self.report(),'database:REVIEW_DB')['status'],'error')
     def test_readonly_database_is_identified(self):
         path=self.root/'outputs/review.sqlite3'
-        with sqlite3.connect(path) as db:db.execute('CREATE TABLE review_tasks(id TEXT)')
+        with closing(sqlite3.connect(path)) as db:
+            db.execute('CREATE TABLE review_tasks(id TEXT)')
+            db.commit()
         try:
             path.chmod(0o444);self.assertEqual(self.row(self.report(),'database:REVIEW_DB')['status'],'error')
         finally:path.chmod(0o644)

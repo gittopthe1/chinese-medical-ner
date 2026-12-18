@@ -1,6 +1,6 @@
 """CMeEE closed character spans and overlapping-entity data checks."""
-from collections import Counter
 import json
+from collections import Counter
 from pathlib import Path
 
 TYPES = ("dis", "sym", "dru", "equ", "pro", "bod", "ite", "mic", "dep")

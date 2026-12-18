@@ -1,8 +1,10 @@
 import unittest
+
 import torch
+
+from src.calibrate_thresholds import summarize
 from src.data import TYPES
 from src.pipeline import merge_predictions
-from src.calibrate_thresholds import summarize
 
 
 class ThresholdTests(unittest.TestCase):

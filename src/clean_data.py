@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+
 from .data import load_records, validate_record
 
 

@@ -1,20 +1,28 @@
 import io
 import json
 import os
-from pathlib import Path
 import shutil
-from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
-from zipfile import ZipFile,ZIP_DEFLATED
 from hashlib import sha256
-from app.history import save_turn,get_conversation,list_conversations,rename_conversation,set_favorite,set_feedback
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from app.backup_service import BackupManager
+from app.batch_service import is_active, iter_batch, list_jobs, read_job, resume_job, retry_failed
+from app.history import (
+    get_conversation,
+    list_conversations,
+    rename_conversation,
+    save_turn,
+    set_favorite,
+    set_feedback,
+)
 from app.knowledge import KnowledgeManager
 from app.review_service import ReviewStore
-from app.backup_service import BackupManager
-from app.batch_service import iter_batch,resume_job,retry_failed,list_jobs,read_job,is_active
+from src.rag import answer, load_index
 from src.rag_index import build_index
-from src.rag import load_index,answer
 from src.user_state import journal_path
 
 RESULT={'answer':'回答 [1]','status':'answered','mode_used':'extractive','sources':[{'excerpt':'原始证据','document_id':'source'}]}

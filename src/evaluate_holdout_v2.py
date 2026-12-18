@@ -1,10 +1,10 @@
 """Replay known questions; verify reconstructed set hash and source-grounded wording."""
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import sys
 import time
+from hashlib import sha256
+from pathlib import Path
 
 
 def main():
@@ -23,7 +23,7 @@ def main():
     for module_name in list(sys.modules):
         if module_name == 'src' or module_name.startswith('src.'):
             sys.modules.pop(module_name,None)
-    from src.rag import answer,load_index,retrieve
+    from src.rag import answer, load_index, retrieve
     try:
         from src.rag import answer_with_context
     except ImportError:

@@ -1,7 +1,8 @@
 """Pure draft editing, original-text offsets, bounded undo and optimistic saves."""
-from copy import deepcopy
 import json
 import math
+from copy import deepcopy
+
 from .batch_service import validate_entities
 
 UNDO_LIMIT=20

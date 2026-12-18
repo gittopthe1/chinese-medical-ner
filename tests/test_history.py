@@ -1,9 +1,8 @@
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
-from app.history import (delete_conversation, get_conversation, list_conversations,
-                         save_turn)
+from app.history import delete_conversation, get_conversation, list_conversations, save_turn
 
 
 class HistoryTests(unittest.TestCase):

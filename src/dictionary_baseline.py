@@ -1,8 +1,9 @@
 """Fast, transparent full-data baseline. No pretrained weights or GPU required."""
 import argparse
-from collections import Counter, defaultdict
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
+
 from .data import load_records, validate_record
 from .metrics import score
 

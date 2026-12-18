@@ -1,6 +1,6 @@
 """Match operation and failure context, without supplying an answer or document ID."""
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
 
 SUBJECTS = {
     'chat': r'问答|回答|会话|对话|聊天|历史(?:页|记录)?|重试保存',
@@ -69,6 +69,8 @@ class ActionIntent:
 
 
 def operation_intent(question):
+    if re.search(r'重启|刷新', question) and re.search(r'问题|记录|历史|会话|问答', question):
+        return None
     found=[(m.start(),order,name) for order,(name,pattern) in enumerate(ACTIONS.items())
            if (m:=re.search(pattern,question,re.I))]
     if not found:return None

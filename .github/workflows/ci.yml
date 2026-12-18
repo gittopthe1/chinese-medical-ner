@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+          pip install pytest ruff
+      - name: Lint with ruff
+        run: ruff check src app tests
+      - name: Build RAG index
+        run: python -m src.rag_index --source-dir knowledge --output outputs/rag_index.joblib --lexical-only
+      - name: Run test suite
+        run: pytest -v
+      - name: Run RAG regression checks
+        run: |
+          python -m src.evaluate_rag --output reports/ci_rag_smoke.json
+          python -m src.evaluate_holdout --output reports/ci_holdout_v1.json
+          python -m src.evaluate_holdout_v2 --output reports/ci_replay_v3.json
+          python -m src.evaluate_holdout_v2 --questions evaluation/operations_dev_v1.json --freeze evaluation/operations_dev_v1_provenance.json --output reports/ci_operations_v1.json

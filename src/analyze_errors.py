@@ -7,14 +7,13 @@ The aggregate report omits validation text. The separate private review file
 contains selected original examples and must not be added to the source ZIP.
 """
 import argparse
-from collections import Counter, defaultdict
 import json
-from pathlib import Path
 import random
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from .data import TYPES, load_records, validate_record
 from .metrics import score
-
 
 LABELS = {
     "exact_span_wrong_type": "边界相同、类别不同",
@@ -64,7 +63,7 @@ def main():
     run = json.loads(Path(args.run).read_text(encoding="utf-8"))
     if len(actual) != len(predicted):
         raise ValueError("预测和标准记录数量不同")
-    if any(a["text"] != p["text"] for a, p in zip(actual, predicted)):
+    if any(a["text"] != p["text"] for a, p in zip(actual, predicted, strict=True)):
         raise ValueError("预测和标准文本顺序不同")
     gold = [set(validate_record(item)) for item in actual]
     pred = [set(validate_record(item)) for item in predicted]
@@ -85,7 +84,7 @@ def main():
     examples = defaultdict(list)
     flagged_rows = set()
 
-    for row, (record, gs, ps) in enumerate(zip(actual, gold, pred)):
+    for row, (record, gs, ps) in enumerate(zip(actual, gold, pred, strict=True)):
         true_positive = gs & ps
         remaining_gold = gs - ps
         remaining_pred = ps - gs
@@ -124,7 +123,7 @@ def main():
         f"FP **{micro['pred'] - micro['tp']}**；Precision **{micro['precision']:.4f}**，"
         f"Recall **{micro['recall']:.4f}**，Micro F1 **{micro['f1']:.4f}**。"
         f"出现任一种错误的记录数为 **{len(flagged_rows)} / {len(actual)}**。", "",
-        "| 类别 | 标注 | 预测 | 正确 | Precision | Recall | F1 | 漏检 | 多检 |", 
+        "| 类别 | 标注 | 预测 | 正确 | Precision | Recall | F1 | 漏检 | 多检 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for kind in TYPES:

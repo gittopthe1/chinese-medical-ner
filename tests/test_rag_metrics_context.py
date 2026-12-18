@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
-from src.rag import answer,answer_with_context,load_index
+
+from src.rag import answer, answer_with_context, load_index
 
 
 class MetricContextTests(unittest.TestCase):

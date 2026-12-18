@@ -1,8 +1,9 @@
 import unittest
+
 from src.data import align, inspect, validate_record, window_records
+from src.evaluate_hybrid import evaluate as evaluate_department_routing
 from src.metrics import score
 from src.ner_fusion import add_candidate_departments
-from src.evaluate_hybrid import evaluate as evaluate_department_routing
 
 
 class CoreTests(unittest.TestCase):

@@ -1,11 +1,12 @@
 import json
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
+
+from src.evaluate_rag import evaluate
 from src.rag import answer, load_index
 from src.rag_index import build_index
-from src.evaluate_rag import evaluate
 
 
 class RAGTests(unittest.TestCase):
