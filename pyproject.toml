@@ -25,6 +25,7 @@ dependencies = [
     "joblib>=1.4,<2",
     "onnx>=1.16,<1.18",
     "onnxruntime>=1.19,<2",
+    "onnxscript>=0.1,<1",
     "jieba>=0.42.1",
     "rank-bm25>=0.2.2",
     "PyMuPDF>=1.24,<2",
