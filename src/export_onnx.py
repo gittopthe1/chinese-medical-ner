@@ -44,11 +44,28 @@ class OnnxSpanWrapper:
         return torch.from_numpy(outputs[0])
 
 
+def _dynamo_export_supported() -> bool:
+    """True on torch versions whose onnx.export accepts the dynamo kwarg (>=2.6)."""
+    import inspect
+
+    return "dynamo" in inspect.signature(torch.onnx.export).parameters
+
+
 def export_model(
     model_dir: str | Path,
     quantize: bool = True,
-    opset: int = 17,
+    opset: int | None = None,
 ) -> dict[str, Any]:
+    if opset is None:
+        # torch>=2.6 defaults to the dynamo exporter, which emits opset>=18
+        # constructs (e.g. Split num_outputs) and needs a matching declared
+        # opset; torch 2.1's legacy exporter tops out at opset 17.
+        opset = 20 if _dynamo_export_supported() else 17
+    export_extra: dict[str, Any] = {}
+    if opset < 18 and _dynamo_export_supported():
+        # The dynamo path would emit nodes beyond the declared opset and
+        # onnxruntime would reject the graph — use the legacy exporter instead.
+        export_extra["dynamo"] = False
     root = Path(model_dir)
     model = load_model(root, torch.device("cpu"))
     model.eval()
@@ -76,6 +93,7 @@ def export_model(
             },
             opset_version=opset,
             do_constant_folding=True,
+            **export_extra,
         )
 
     wrapper = OnnxSpanWrapper(onnx_path)
@@ -106,7 +124,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Export SpanModel checkpoint to ONNX / INT8")
     parser.add_argument("--model-dir", default="outputs/best")
     parser.add_argument("--no-quantize", action="store_true")
-    parser.add_argument("--opset", type=int, default=17)
+    parser.add_argument(
+        "--opset",
+        type=int,
+        default=None,
+        help="ONNX opset (default: 20 on torch>=2.6, 17 on older torch)",
+    )
     args = parser.parse_args()
     info = export_model(args.model_dir, quantize=not args.no_quantize, opset=args.opset)
     print(f"ONNX export completed: {info}")
