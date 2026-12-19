@@ -255,6 +255,68 @@ python -m src.analyze_errors
 >
 > 上述成绩来自验证集，并非官方测试集或临床评估；不要声称使用医院真实病历或完成临床验证。v2.0.0 训练升级尚无独立验证分数。
 
+## 架构图与界面截图
+
+### 系统架构图
+
+```mermaid
+flowchart TB
+    U["用户 / 调用方"] --> UI["Gradio 七标签页<br/>app/demo.py"]
+    U --> API["FastAPI 接口<br/>app/api.py /api/v1"]
+    UI --> SVC["服务层<br/>app/rag_service.py · app/common.py"]
+    API --> SVC
+    SVC --> SAFE["安全护栏<br/>src/safety.py PHI 脱敏 · 注入检测"]
+    SAFE --> NER["NER 跨度模型<br/>src/model.py RoPE + GlobalPointer"]
+    SAFE --> RAG["本地混合 RAG<br/>src/rag.py 四路召回 + RRF"]
+    NER --> OUT1["九类实体 JSON<br/>原文位置 · 类型 · 分数"]
+    OUT1 --> LANE["嵌套实体泳道高亮"]
+    RAG --> IDX["无 pickle 索引<br/>src/vector_store.py ZIP+NPZ+NPY"]
+    RAG --> GND["证据接地闸门<br/>src/grounding.py"]
+    GND --> GEN["摘录 / 本地流式生成<br/>src/llm_client.py 引用核查"]
+    GEN --> OUT2["带来源引用的回答<br/>或拒答"]
+    SVC --> STORE["本地存储<br/>历史 · 复核 · 批量 · 备份"]
+    STORE --> AL["主动学习闭环<br/>src/active_learning.py"]
+    AL -.->|"导出训练集 防泄漏"| NER
+```
+
+图注：应用层（Gradio / FastAPI）只做接入，核心能力在 `src/`：NER 跨度模型处理可重叠嵌套的九类实体，RAG 走本地四路召回与 RRF 融合。PHI 脱敏（`SCRUB_PHI=1` 默认开启）位于入库与送 LLM 之前，个人诊断用药请求与无证据问题走拒答路径。复核结果经主动学习闭环导出训练集（自动排除验证集防泄漏），形成可审计的迭代回路。
+
+### NER 与 RAG 数据流
+
+```mermaid
+flowchart LR
+    subgraph NER流["NER 数据流"]
+        T1["中文医学文本"] --> TK["医学混合分词<br/>src/pipeline.py"]
+        TK --> WIN["滑窗编码<br/>跨窗口 logit 池化"]
+        WIN --> GP["GlobalPointer 跨度打分<br/>九类起止组合"]
+        GP --> ENT["实体列表<br/>位置 · 类型 · JSON"]
+    end
+    subgraph RAG流["RAG 数据流"]
+        DOC["TXT / MD / PDF / DOCX"] --> PARSE["文档解析<br/>src/document_parser.py"]
+        PARSE --> CHUNK["Parent-Child 切分<br/>标题面包屑 · 页码 · 偏移"]
+        CHUNK --> INDEX["混合索引<br/>TF-IDF · BM25 · 向量 · 实体图"]
+        Q["用户提问"] --> EXP["别名改写 + 本体扩展<br/>src/grounding.py"]
+        EXP --> RET["四路召回 + RRF 融合<br/>可选 Cross-Encoder 重排"]
+        INDEX --> RET
+        RET --> GATE{"证据足够且<br/>不涉及个人医疗建议"}
+        GATE -->|"是"| ANS["摘录或流式生成<br/>引用编号核查"]
+        GATE -->|"否"| REF["拒答并说明原因"]
+    end
+```
+
+图注：NER 侧用医学混合分词保留 `HbA1c`、`CT` 等术语边界，跨窗口 logit 池化消除窗口边界误报；指标口径见上文「指标速览」（v1 验证集 Micro F1 0.6236，v2 升级尚无独立验证分数）。RAG 侧默认 `mode=extractive` 纯离线摘录，生成式回答需本地 Ollama 或 OpenAI 兼容端点，且数值不在引用原文时直接报错。两条流共享安全护栏与本地优先原则：默认仅监听 127.0.0.1、LLM 默认仅允许 localhost。
+
+### 界面截图（待补）
+
+截图的建议清单、启动命令、示例输入、图注与隐私检查见 [`docs/screenshots.md`](docs/screenshots.md)。PNG 截图尚未上传到仓库，下方仅预留引用位置，补图后取消注释即可显示：
+
+<!-- 待补截图，文件就绪后取消注释：
+![NER 实体高亮与嵌套泳道](docs/assets/screenshot-ner-highlight.png)
+![RAG 问答与来源引用](docs/assets/screenshot-rag-answer.png)
+![RAG 拒答场景](docs/assets/screenshot-rag-refusal.png)
+-->
+
+
 ## 免责声明
 
 - **仅供学习研究，不用于临床诊断。** 不要录入真实患者隐私信息（页面默认 `SCRUB_PHI=1` 脱敏，但请勿主动输入）。
