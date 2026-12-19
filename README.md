@@ -3,7 +3,7 @@
 [![CI](https://github.com/gittopthe1/chinese-medical-ner/actions/workflows/ci.yml/badge.svg)](https://github.com/gittopthe1/chinese-medical-ner/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/Release-v1.0.0%20weights-blue)](https://github.com/gittopthe1/chinese-medical-ner/releases/tag/v1.0.0)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-green)](https://www.python.org/)
-[![License](https://img.shields.io/badge/仅供学习研究-yellow)](#免责声明)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 输入中文医学文本，输出九类实体的原文位置、实体类型与 JSON，并通过网页高亮与**嵌套实体泳道**展示。另提供本地文档**混合 RAG** 问答：支持 TXT/MD/PDF/DOCX 导入、Parent-Child 切分、BM25 + 向量 + 医学实体图 RRF 融合检索、**流式本地生成与来源证据校验**，相关性不足或涉及个人医疗建议时自动拒答。**学习研究项目，不用于临床诊断。**
 
@@ -218,7 +218,7 @@ flowchart LR
 ## 文档索引
 
 - [`docs/project-guide.md`](docs/project-guide.md)：v2.0.0 升级要点、训练配方、API 全表、关键配置、代码结构、简历模板（2026-12-19 自 README 搬迁，内容完整保留）；[`docs/evaluation.md`](docs/evaluation.md)：逐类指标与错误类型。
-- [`MODEL_CARD.md`](MODEL_CARD.md) / [`DATA_CARD.md`](DATA_CARD.md)：权重 SHA256、训练数据、口径、限制与许可边界；[`docs/screenshots.md`](docs/screenshots.md)：截图待补清单（5 张，PNG 未上传）。
+- [`MODEL_CARD.md`](MODEL_CARD.md) / [`DATA_CARD.md`](DATA_CARD.md)：权重 SHA256、训练数据、口径与限制；[`LICENSE`](LICENSE)（代码 MIT）/ [`NOTICE.md`](NOTICE.md)：数据、权重与 WHO 摘要许可说明；[`docs/screenshots.md`](docs/screenshots.md)：截图待补清单（5 张，PNG 未上传）。
 - [`docs/README_v1.0.0.md`](docs/README_v1.0.0.md)：v1 运维文档归档；[`docs/review_2026_zh.md`](docs/review_2026_zh.md) / [`docs/review_2026_en.md`](docs/review_2026_en.md)：2026 架构评审。
 
 ## 免责声明
