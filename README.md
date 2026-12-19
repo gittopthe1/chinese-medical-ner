@@ -49,7 +49,7 @@
 - **提升可信度**：与候选基线的 +0.1322 做了 2000 次配对 bootstrap，95% 区间 [0.1240, 0.1405]。
 - **没设为默认的实验**：科室融合（+0.0006）、阈值校准——都在选模用过的同一验证集上探索，无独立验证，不进默认配置。
 - **口径**：0.6236 是 v1 验证集成绩，不是官方测试集成绩，无平台分数；v2.0.0 的 RoPE/分词/训练升级需重训后才产生新分数，本仓库不虚报。
-- **应用层**：FastAPI `/api/v1/*` + Gradio 七标签页；RAG 知识库为项目说明文档，验证的是检索与证据机制，不是医学问答准确率。
+- **应用层**：FastAPI `/api/v1/*` + Gradio 七标签页；RAG 知识库由项目说明文档与 WHO 中文公开资料的事实摘要组成（见下文「知识库构成」），验证的是检索与证据机制，不是医学问答准确率。
 - **权重不在源码仓库内**，见下方 v1.0.0 Release 下载与解压路径。
 
 ## 快速开始
@@ -235,6 +235,15 @@ curl -X POST localhost:8000/api/v1/ner/predict \
 5. 回归检查：`python -m src.evaluate_rag`（16/16）、`evaluate_holdout`（30/30 冻结题）、`evaluate_holdout_v2`（16/16 回放）。这些是人工编写的功能题，**不是医学问答准确率**。
 
 可选深度检索栈（全部离线降级安全）：`pip install -e ".[rag-extra]"` 获得 sentence-transformers / lancedb / docling；重排器放 `models/bge-reranker-v2-m3`。
+
+### 知识库构成
+
+`knowledge/` 共登记 15 份文档，分两类：
+
+- **项目文档 6 份**：项目任务与数据说明、实验结果、CBLUE 官方任务事实摘要、指标术语、问答历史与启动环境说明。
+- **医疗公开资料事实摘要 9 份**（`knowledge/medical_*.md`，2026-12-19 新增）：高血压、糖尿病、季节性流感、乙型肝炎、结核病、抑郁症、抗微生物药物耐药性与抗生素合理使用、疫苗接种、心血管疾病。每份按统一结构整理（概述、常见表现、危险因素/传播、预防、就医提示），内容为对世界卫生组织（WHO）中文实况报道/问答的事实摘要与改编，不复制原文，每份头部和文末均标注来源链接与查阅日期。WHO 出版物遵循 CC BY-NC-SA 3.0 IGO 许可（非商业、署名、相同方式共享）；这些摘要不由 WHO 创建，WHO 不对其内容或准确性负责，原始版本为应遵循的正本。
+
+边界说明：医疗摘要是面向公众的科普级资料，**不是完整的临床诊疗资料，也不能用于个人诊断、用药或剂量决策**；涉及个人情况的问题仍按上文规则拒答。新增文档后需重建索引才会生效：`python -m src.rag_index --source-dir knowledge --output outputs/rag_index.joblib`（无语义模型时加 `--lexical-only`）。针对医疗文档的评测题在 `knowledge/eval_medical_questions.json`（18 道问答题 + 5 道拒答题，人工编写的功能题），可单独运行：`python -m src.evaluate_rag --questions knowledge/eval_medical_questions.json`；原 `eval_questions.json` 的 16 道项目功能题保持不变。
 
 ## 模型评测与提交（CBLUE）
 

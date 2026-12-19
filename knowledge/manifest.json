@@ -47,6 +47,78 @@
       "source_url": "",
       "version": "1",
       "updated_at": "2026-11-04"
+    },
+    {
+      "id": "medical_hypertension",
+      "file": "medical_hypertension.md",
+      "title": "高血压（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_diabetes",
+      "file": "medical_diabetes.md",
+      "title": "糖尿病（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_influenza",
+      "file": "medical_influenza.md",
+      "title": "季节性流感（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_hepatitis_b",
+      "file": "medical_hepatitis_b.md",
+      "title": "乙型肝炎（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/hepatitis-b",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_tuberculosis",
+      "file": "medical_tuberculosis.md",
+      "title": "结核病（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_depression",
+      "file": "medical_depression.md",
+      "title": "抑郁症（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/depression",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_antimicrobial_resistance",
+      "file": "medical_antimicrobial_resistance.md",
+      "title": "抗微生物药物耐药性与抗生素合理使用（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_vaccination",
+      "file": "medical_vaccination.md",
+      "title": "疫苗接种（WHO 问答事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
+    },
+    {
+      "id": "medical_cardiovascular",
+      "file": "medical_cardiovascular.md",
+      "title": "心血管疾病（WHO 实况报道事实摘要）",
+      "source_url": "https://www.who.int/zh/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+      "version": "WHO 中文公开资料事实摘要（2026-12-19 查阅）",
+      "updated_at": "2026-12-19"
     }
   ]
 }
